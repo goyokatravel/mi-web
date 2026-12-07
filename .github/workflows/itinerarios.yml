@@ -38,17 +38,33 @@ jobs:
           python3 -c "import json,sys; d=json.load(open('/tmp/web_itineraries.json')); assert isinstance(d,list) and len(d)>0, 'respuesta vacía'; print(len(d),'itinerarios')"
           cp /tmp/web_itineraries.json _tools/data/web_itineraries.json
 
+      - name: Descargar sitios de Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          curl -sS --fail-with-body -X POST "$SUPABASE_URL/rest/v1/rpc/web_places" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}' -o /tmp/web_places.json
+          python3 -c "import json,sys; d=json.load(open('/tmp/web_places.json')); assert isinstance(d,list) and len(d)>0, 'respuesta vacía'; print(len(d),'sitios')"
+          cp /tmp/web_places.json _tools/data/web_places.json
+
       - name: Generar páginas
-        run: python3 _tools/gen_web.py
+        run: |
+          python3 _tools/gen_web.py
+          python3 _tools/gen_sitios.py
 
       - name: Publicar si hay cambios
         run: |
           git config user.name "YOKA bot"
           git config user.email "goyokatravel@gmail.com"
-          git add -A itinerarios sitemap.xml _tools/data/web_itineraries.json
+          git add -A itinerarios sitios sitemap.xml _tools/data/web_itineraries.json _tools/data/web_places.json
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else
-            git commit -m "Itinerarios actualizados desde la app"
+            git commit -m "Itinerarios y sitios actualizados desde la app"
             git push
           fi

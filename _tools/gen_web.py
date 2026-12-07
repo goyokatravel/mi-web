@@ -38,6 +38,47 @@ TR_EN = _load("en")   # textos de la app en español → inglés
 TR_ES = _load("es")   # textos de la app en inglés → español (p. ej. Nueva York)
 
 
+# Fichas de sitios (gen_sitios.py): si existe web_places.json, cada plan enlaza a la ficha de su sitio.
+PLACES_DATA = "_tools/data/web_places.json"
+
+
+def _norm(s):
+    s = (s or "").lower().translate(str.maketrans("áàâäãåéèêëíìîïóòôöõúùûüñç", "aaaaaaeeeeiiiiooooouuuunc"))
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def _load_places():
+    if not os.path.exists(PLACES_DATA):
+        return {}
+    raw = json.load(open(PLACES_DATA, encoding="utf-8"))
+    if isinstance(raw, list) and raw and isinstance(raw[0], dict) and "web_places" in raw[0]:
+        raw = raw[0]["web_places"]
+        if isinstance(raw, str):
+            raw = json.loads(raw)
+    out = {}
+    for sp in raw:
+        if sp.get("slug") and sp.get("name") and sp.get("lat") is not None:
+            out.setdefault(_norm(sp["name"]), []).append(sp)
+    return out
+
+
+PLACES = _load_places()
+
+
+def site_slug(p):
+    """Ficha del sitio de un plan: mismo nombre y a menos de 500 m."""
+    if p.get("lat") is None:
+        return None
+    best = None
+    for sp in PLACES.get(_norm(p.get("name")), []):
+        dlat = float(sp["lat"]) - float(p["lat"])
+        dlng = (float(sp["lng"]) - float(p["lng"])) * 0.75
+        d = (dlat * dlat + dlng * dlng) ** .5 * 111320
+        if d < 500 and (best is None or d < best[0]):
+            best = (d, sp["slug"])
+    return best[1] if best else None
+
+
 def es_of(s):
     return TR_ES.get(s, s) if s else s
 
@@ -298,7 +339,12 @@ def page(it, extra, all_items=()):
         cat_html = t(CAT.get(cat, cat), CAT_EN.get(cat, cat))
         return (f'<li class="plan"><span class="time">{tm}</span><div class="pbody">'
                 f'{tx(p["name"], "h4")}'
-                f'<p class="where">{tx(city)}{" " if city else ""}<span class="cat">{cat_html}</span>{price}</p>{note}</div></li>')
+                f'<p class="where">{tx(city)}{" " if city else ""}<span class="cat">{cat_html}</span>{price}{site_link(p)}</p>{note}</div></li>')
+
+    def site_link(p):
+        s = site_slug(p)
+        return (f' <a class="cat js-lang" href="/sitios/{e(s)}" data-goatcounter-click="itinerario-ficha-sitio">'
+                f'{t("Ver sitio →", "See place →")}</a>') if s else ""
 
     def day_title(d):
         r_es = f' · {es_of(d["title"])}' if d.get("title") else ""
