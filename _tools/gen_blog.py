@@ -1,7 +1,7 @@
 """Genera el blog de goyokatravel.com/blog (español e inglés, con el botón ES/EN de la web).
 
 Cada artículo es un JSON en _tools/blog/<slug>.json con:
-  slug, date (AAAA-MM-DD), related (slugs de itinerarios),
+  slug, date (AAAA-MM-DD), related (slugs de itinerarios), cta_url (opcional, p. ej. /descarga?utm_...),
   es / en: title, h1 (puede llevar <mark>), seo_title, desc, lead,
            sections [[título, html]], yoka (html), faq [[pregunta, respuesta]]
 El html de las secciones se escribe a mano: solo <p>, <ul>, <ol>, <li>, <strong>, <a>.
@@ -88,7 +88,7 @@ def post_page(p, items_by_slug, posts):
   <section class="why">
     {t("Todo el viaje en un solo sitio", "The whole trip in one place", "h2")}
     {both(f'<p>{es["yoka"]}</p>', f'<p>{en["yoka"]}</p>')}
-    <a class="js-lang" href="/descarga" data-goatcounter-click="clic-descarga-blog">{t("Descargar YOKA gratis", "Download YOKA for free")}</a>
+    <a class="js-lang" href="{e(p.get('cta_url', '/descarga'))}" data-goatcounter-click="clic-descarga-blog">{t("Descargar YOKA gratis", "Download YOKA for free")}</a>
   </section>
   <section class="faq">{both(faq_html(es, "Preguntas frecuentes"), faq_html(en, "FAQ"))}</section>
   {rel_html}
