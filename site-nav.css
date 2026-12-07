@@ -127,3 +127,8 @@
   }
 nav a, .nav-menu a{text-decoration:none;color:inherit}
 nav, .nav-menu{font-family:'Nunito',sans-serif}
+
+  /* Menú con 7 enlaces (Sitios, dic 2026): que quepa en una línea en pantallas medianas */
+  @media (min-width:1021px){.nav-links a{white-space:nowrap;}}
+  @media (max-width:1180px){.nav-links{gap:18px; font-size:0.9rem;}}
+  @media (max-width:1020px){.nav-links{gap:12px; font-size:0.84rem;}}

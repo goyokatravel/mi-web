@@ -18,6 +18,10 @@ import gen_web as W  # noqa: E402
 
 e, t, tx, BASE = W.e, W.t, W.tx, W.BASE
 
+# Menú con «Sitios» marcado (en gen_web.py el marcado es «Itinerarios»)
+NAV = (W.NAV.replace('class="js-lang current" href="/itinerarios/"', 'class="js-lang" href="/itinerarios/"')
+            .replace('class="js-lang" href="/sitios/"', 'class="js-lang current" href="/sitios/"'))
+
 DATA = "_tools/data/web_places.json"
 OUT = "sitios"
 MIN_DESTINO = 6          # sitios que necesita un destino para tener página propia
@@ -221,7 +225,7 @@ def ficha(p, dest, dest_pages, by_dest):
                   place_ld(p, url, f"{BASE}/sitios/{dpage}" if dpage else None, dname), "article",
                   '<link rel="stylesheet" href="/sitios/sitios.css">\n') + f"""
 <body class="sitio">
-{W.NAV}
+{NAV}
 <main class="wrap">
   <p class="crumbs"><a class="js-lang" href="/">YOKA</a> › <a class="js-lang" href="/sitios/">{t("Sitios", "Places")}</a> › {dest_link}</p>
   {photo_figure(p, p["name"])}
@@ -303,7 +307,7 @@ def destino_page(dest, places, dest_pages):
                   (hero or {}).get("photo") or f"{BASE}/og-image.png", ld, "website",
                   '<link rel="stylesheet" href="/sitios/sitios.css">\n') + f"""
 <body class="destino">
-{W.NAV}
+{NAV}
 <main class="wrap">
   <p class="crumbs"><a class="js-lang" href="/">YOKA</a> › <a class="js-lang" href="/sitios/">{t("Sitios", "Places")}</a> › {country_t(c)}</p>
   {photo_figure(hero, name) if hero else ""}
@@ -367,7 +371,7 @@ def index_page(countries, dest_pages, n_total):
     return W.head("Sitios para viajar con amigos: dónde comer y qué ver | YOKA", desc, f"{BASE}/sitios/",
                   f"{BASE}/og-image.png", ld, "website", '<link rel="stylesheet" href="/sitios/sitios.css">\n') + f"""
 <body class="index sitios-index">
-{W.NAV}
+{NAV}
 <main class="wrap wide">
   <h1><span data-es="Sitios para viajar" data-en="Places to travel">Sitios para viajar</span> <mark data-es="con amigos" data-en="with friends">con amigos</mark></h1>
   {t(f"{n_total} sitios en {n_dest} destinos, sacados de nuestros itinerarios: dónde comer, qué ver y dónde tomarse algo.",
