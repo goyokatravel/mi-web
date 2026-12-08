@@ -134,10 +134,10 @@ window.addEventListener('hashchange',function(){show(decodeURIComponent(location
 (function(){
 var L=function(){return document.documentElement.lang==='en'?'en':'es'};
 function f(sel){
- document.querySelectorAll('.filters .chip').forEach(function(x){x.classList.toggle('on',x.dataset.f===sel)});
+ document.querySelectorAll('.filters:not(.countries) .chip').forEach(function(x){x.classList.toggle('on',x.dataset.f===sel)});
  document.querySelectorAll('.gsec').forEach(function(s){var on=sel==='todos'||s.dataset.g===sel;s.hidden=!on;s.classList.toggle('all',sel!=='todos')});
 }
-document.querySelectorAll('.filters .chip').forEach(function(b){b.addEventListener('click',function(){f(b.dataset.f)})});
+document.querySelectorAll('.filters:not(.countries) .chip').forEach(function(b){b.addEventListener('click',function(){f(b.dataset.f)})});
 document.querySelectorAll('.seeall').forEach(function(b){b.addEventListener('click',function(){b.closest('.gsec').classList.add('all')})});
 function mins(s){var a=s.split(':');return +a[0]*60+(+a[1])}
 function now(tz){var r={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){r[x.type]=x.value});return {d:['mo','tu','we','th','fr','sa','su'][['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(r.weekday)],m:(+r.hour%24)*60+(+r.minute)}}
