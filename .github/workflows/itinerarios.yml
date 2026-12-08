@@ -3,11 +3,11 @@
 # Necesita dos secretos del repositorio: SUPABASE_URL y SUPABASE_ANON_KEY.
 name: Actualizar itinerarios
 
-# DESACTIVADA de momento (pendiente para la nueva versión): solo se lanza a mano.
-# Para activarla: añadir los secretos y quitar el # de las dos líneas de "schedule".
+# Se lanza sola cada noche (activada el 08-12-2026) para recoger los cambios de
+# la app y la información que va rellenando place-enrich. También a mano.
 on:
-  # schedule:
-  #   - cron: "17 4 * * *"   # todos los días a las 4:17 UTC (6:17 en Madrid en verano)
+  schedule:
+    - cron: "47 4 * * *"   # todos los días a las 4:47 UTC (5:47 en Madrid en invierno, 6:47 en verano)
   workflow_dispatch:        # botón "Run workflow" para lanzarlo a mano
 
 permissions:
