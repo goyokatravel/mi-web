@@ -132,4 +132,16 @@ a.imain{color:var(--blue);text-decoration:none}
 .cstat.open{color:#1A7F5A}
 .cstat.closed{color:#C2410C}
 .seeall{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.sitios-index .filters.countries{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:18px}
+.sitios-index .filters.countries::-webkit-scrollbar{display:none}
+.sitios-index .filters.countries .chip{white-space:nowrap}
+.pais[hidden]{display:none}
+.pais>h2 .pcount{font-size:.95rem;font-weight:800;color:var(--muted);margin-left:6px;font-family:Nunito,system-ui,sans-serif}
+@media(max-width:700px){.sitios-index .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sitios-index .grid .cover{height:110px}
+.sitios-index .grid .cbody{padding:10px 12px 12px}
+.sitios-index .grid h3{font-size:1.05rem}
+.sitios-index .grid .cta{font-size:.85rem}}
+.minidest{margin:22px 0 10px}
+.minidest .ghead h3{font-size:1.2rem;margin:0}
 .checked{font-size:.85rem;color:var(--muted);margin:8px 0 24px;line-height:1.5}

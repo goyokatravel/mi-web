@@ -39,7 +39,9 @@ GROUPS = [  # (id, es, en, categorías de la app, color)
 GROUP_OF = {c: g for g in GROUPS for c in g[3]}
 DEFAULT_GROUP = GROUPS[2]  # categorías desconocidas → «Qué ver»
 
-COUNTRY_ES = {"USA": "Estados Unidos", "EE. UU.": "Estados Unidos", "EEUU": "Estados Unidos"}
+COUNTRY_ES = {"USA": "Estados Unidos", "EE. UU.": "Estados Unidos", "EEUU": "Estados Unidos",
+              "Italy": "Italia", "Spain": "España", "France": "Francia", "Germany": "Alemania", "Portugal": "Portugal",
+              "United Kingdom": "Reino Unido", "Greece": "Grecia", "Croatia": "Croacia", "Japan": "Japón", "Mexico": "México"}
 COUNTRY_EN = dict(W.COUNTRY_EN, **{"Estados Unidos": "United States", "Austria": "Austria", "Chile": "Chile",
                                    "Argentina": "Argentina", "China": "China", "Vietnam": "Vietnam",
                                    "Portugal": "Portugal", "Suiza": "Switzerland", "Noruega": "Norway",
@@ -733,7 +735,12 @@ paint();document.querySelectorAll('.lang-switch button').forEach(function(b){b.a
 
 def index_page(countries, dest_pages, n_total):
     sections = []
+    chips = [f'<button type="button" class="chip on" data-c="todos">{t("Todos", "All")}</button>']
     for c, dests in countries:
+        cs = slugify(c)
+        n_c = sum(len(d["places"]) for d in dests)
+        flag = dests[0].get("flag") or ""
+        chips.append(f'<button type="button" class="chip" data-c="{e(cs)}">{e(flag)} {country_t(c)}</button>')
         big = [d for d in dests if d["slug"] in dest_pages]
         small = [d for d in dests if d["slug"] not in dest_pages]
         cards = ""
@@ -749,11 +756,12 @@ def index_page(countries, dest_pages, n_total):
         extra = ""
         if small:
             extra = "".join(
-                f'<div class="minidest"><h3>{e(d["name"])}</h3><div class="slist">{"".join(row(p) for p in d["places"])}</div></div>'
+                f'<div class="minidest"><div class="ghead"><h3>{e(d["name"])}</h3><span class="gnum">{len(d["places"])}</span></div>'
+                f'<div class="pgrid">{"".join(card(p, len({q.get("city") for q in d["places"]}) > 1) for p in d["places"])}</div></div>'
                 for d in small)
-        sections.append(f'<section class="pais" id="{e(slugify(c))}"><h2>{e(dests[0].get("flag") or "")} {country_t(c)}</h2>{cards}{extra}</section>')
+        n_lab = t(f"{n_c} sitios", f"{n_c} places", "span", "pcount")
+        sections.append(f'<section class="pais" data-c="{e(cs)}"><h2>{e(flag)} {country_t(c)} {n_lab}</h2>{cards}{extra}</section>')
 
-    jump = "".join(f'<a class="chip js-lang" href="#{e(slugify(c))}">{country_t(c)}</a>' for c, _ in countries)
     n_dest = len(dest_pages)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Destinos de YOKA",
           "itemListElement": [{"@type": "ListItem", "position": k + 1, "url": f"{BASE}/sitios/{s}"}
@@ -766,10 +774,10 @@ def index_page(countries, dest_pages, n_total):
 {NAV}
 <main class="wrap wide">
   <h1><span data-es="Sitios para viajar" data-en="Places to travel">Sitios para viajar</span> <mark data-es="con amigos" data-en="with friends">con amigos</mark></h1>
-  {t(f"{n_total} sitios en {n_dest} destinos, sacados de nuestros itinerarios: dónde comer, qué ver y dónde tomarse algo.",
-     f"{n_total} places in {n_dest} destinations, taken from our itineraries: where to eat, what to see and where to grab a drink.", "p", "lead")}
-  <nav class="filters jump" aria-label="{e('Países')}">{jump}</nav>
-  {"".join(sections)}
+  {t(f"{n_total} sitios en {n_dest} destinos, sacados de nuestros itinerarios: dónde comer, qué ver y dónde tomarse algo. Elige un país:",
+     f"{n_total} places in {n_dest} destinations, taken from our itineraries: where to eat, what to see and where to grab a drink. Pick a country:", "p", "lead")}
+  <nav class="filters countries" aria-label="Países">{"".join(chips)}</nav>
+  <div id="paises">{"".join(sections)}</div>
   <section class="why">
     {t("En la app hay muchos más", "There are many more in the app", "h2")}
     {t("Busca en Explorar → Sitios y guárdalos directamente en un día de tu viaje.", "Search in Explore → Places and save them straight to a day of your trip.", "p")}
@@ -778,8 +786,28 @@ def index_page(countries, dest_pages, n_total):
 </main>
 {W.footer(" · <a class='js-lang' href='/itinerarios/'>" + t("Itinerarios", "Itineraries") + "</a>")}
 {W.LANG_JS}
+<script>{INDEX_JS}</script>
+<script>{DEST_JS}</script>
 </body>
 </html>
+"""
+
+
+INDEX_JS = r"""
+(function(){
+var nav=document.querySelector('.filters.countries');
+function show(c,scroll){
+ var ok=false;
+ document.querySelectorAll('.pais').forEach(function(s){var on=c==='todos'||s.dataset.c===c;s.hidden=!on;if(on)ok=true});
+ if(!ok){c='todos';document.querySelectorAll('.pais').forEach(function(s){s.hidden=false})}
+ nav.querySelectorAll('.chip').forEach(function(b){var on=b.dataset.c===c;b.classList.toggle('on',on);if(on)nav.scrollLeft=b.offsetLeft-nav.offsetLeft-(nav.clientWidth-b.offsetWidth)/2});
+ if(scroll){var top=document.getElementById('paises').getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8;if(window.scrollY>top)window.scrollTo(0,top)}
+}
+nav.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+ var c=b.dataset.c;history.replaceState(null,'',c==='todos'?location.pathname+location.search:'#'+c);show(c,true)})});
+var h=decodeURIComponent(location.hash.slice(1));if(h)show(h,false);
+window.addEventListener('hashchange',function(){show(decodeURIComponent(location.hash.slice(1))||'todos',true)});
+})();
 """
 
 
@@ -917,6 +945,18 @@ a.imain{color:var(--blue);text-decoration:none}
 .cstat.open{color:#1A7F5A}
 .cstat.closed{color:#C2410C}
 .seeall{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.sitios-index .filters.countries{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:18px}
+.sitios-index .filters.countries::-webkit-scrollbar{display:none}
+.sitios-index .filters.countries .chip{white-space:nowrap}
+.pais[hidden]{display:none}
+.pais>h2 .pcount{font-size:.95rem;font-weight:800;color:var(--muted);margin-left:6px;font-family:Nunito,system-ui,sans-serif}
+@media(max-width:700px){.sitios-index .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sitios-index .grid .cover{height:110px}
+.sitios-index .grid .cbody{padding:10px 12px 12px}
+.sitios-index .grid h3{font-size:1.05rem}
+.sitios-index .grid .cta{font-size:.85rem}}
+.minidest{margin:22px 0 10px}
+.minidest .ghead h3{font-size:1.2rem;margin:0}
 .checked{font-size:.85rem;color:var(--muted);margin:8px 0 24px;line-height:1.5}
 """
 
