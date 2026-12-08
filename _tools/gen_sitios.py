@@ -496,6 +496,9 @@ def ficha(p, dest, dest_pages, by_dest):
             ck_es = ck_en = info["checked"]
         checked = t(f"Horario, teléfono y web revisados el {ck_es}. Pueden cambiar: confírmalos en la web del sitio antes de ir.",
                     f"Hours, phone and website checked on {ck_en}. They may change: check the place's website before you go.", "span")
+    if info.get("osm"):
+        checked += (' ' + t("Datos de", "Data from", "span") + ' <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener nofollow">© OpenStreetMap</a>'
+                    ' · <a href="https://www.geoapify.com/" target="_blank" rel="noopener nofollow">Powered by Geoapify</a>.')
     report = (f'<p class="checked">{checked} <a class="js-lang" href="/contacto">{t("¿Algo mal? Avísanos", "Something wrong? Let us know")}</a>.</p>')
 
     flag = (p.get("flag") or "") + " " if p.get("flag") else ""
