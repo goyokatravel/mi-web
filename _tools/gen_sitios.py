@@ -256,6 +256,9 @@ def fmt_h(h):
 def hours_html(info, tz):
     hours = info.get("hours") or {}
     if not hours:
+        if info.get("hours_note"):
+            return (f'<div class="irow">{ICON["clock"]}<div>{t(info["hours_note"], info["hours_note"], "span", "imain hnote1")}'
+                    f'{t("Horario", "Opening hours", "span", "isub")}</div></div>')
         return ""
     rows = []
     for k, es_, en_ in DAYS:
@@ -850,6 +853,7 @@ a.imain{color:var(--blue);text-decoration:none}
 .hours ul{list-style:none;padding:10px 0 0 36px;display:grid;gap:4px}
 .hours li{display:flex;justify-content:space-between;gap:12px}
 .hours li.today{font-weight:800}
+.hnote1{font-weight:600}
 .hnote{padding:6px 0 0 36px;font-size:.9rem;color:var(--muted)}
 .smap{margin-top:14px;height:180px;border-radius:18px;overflow:hidden;background:#EEF2E6;display:flex;align-items:center;justify-content:center}
 .smap button{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--ink);border-radius:100px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
