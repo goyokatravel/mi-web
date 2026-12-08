@@ -564,30 +564,86 @@ document.querySelectorAll('.gtrack').forEach(function(tr){var c=tr.parentNode.qu
 """
 
 
+GICON = {
+    "comer": '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
+    "noche": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    "ver": '<path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6"/>',
+    "museos": '<path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
+    "naturaleza": '<path d="M12 21V11M12 11c-4 0-7-3-7-8 5 0 7 3 7 8zM12 14c3 0 6-2 6-7-4 0-6 3-6 7z"/>',
+    "compras": '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+}
+CAM_SVG = '<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l2-3h4l2 3"/></svg>'
+SHOW_PER_GROUP = 6
+
+
+def card_media(p):
+    g = group(p)
+    if p.get("photo") and not p.get("_generic"):
+        if p.get("photo_credit"):
+            lab, cls = t("Referencia", "Reference"), "lab"
+        else:
+            lab, cls = t("Viajero", "Traveller"), "lab user"
+        return (f'<span class="cimg"><img src="{e(p["photo"])}" alt="" loading="lazy">'
+                f'<span class="{cls}">{CAM_SVG}{lab}</span></span>')
+    return (f'<span class="cimg noimg" style="background:{g[4]}">'
+            f'<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round">{GICON.get(g[0], GICON["ver"])}</svg></span>')
+
+
+def card(p, show_city):
+    g = group(p)
+    info = p.get("info") or {}
+    lines = []
+    if show_city and p.get("city"):
+        lines.append(f'<span class="cmeta">{e(p["city"])}</span>')
+    bits = []
+    if p.get("rating") and (p.get("ratings_count") or 0) > 0:
+        bits.append(f'★ {str(num(p["rating"])).replace(".", ",")}')
+    if info.get("price_level"):
+        bits.append("€" * int(info["price_level"]))
+    elif info.get("price_range") and len(info["price_range"]) <= 14:
+        bits.append(info["price_range"].replace("Entrada ", ""))
+    if bits:
+        lines.append(f'<span class="cmeta">{e(" · ".join(bits))}</span>')
+    tz = place_tz(p)
+    if info.get("hours") and tz:
+        lines.append(f'<span class="cstat" data-hours="{e(json.dumps(info["hours"], separators=(",", ":")))}" data-tz="{e(tz)}"></span>')
+    return (f'<a class="pcard js-lang" href="/sitios/{e(p["slug"])}" data-g="{g[0]}">{card_media(p)}'
+            f'<span class="cbar" style="background:{g[4]}"></span>'
+            f'<span class="cbody"><span class="cname">{e(p["name"])}</span>{"".join(lines)}</span></a>')
+
+
 def destino_page(dest, places, dest_pages):
     slug = dest_pages[dest["slug"]]
     url = f"{BASE}/sitios/{slug}"
     name = dest["name"]
     n = len(places)
-    cities = {}
-    for p in places:
-        cities.setdefault(p.get("city") or name, []).append(p)
-    city_order = sorted(cities, key=lambda c: (c != name, -len(cities[c]), c))
-    multi = len(city_order) > 1
+    multi = len({p.get("city") or name for p in places}) > 1
 
     counts = {g[0]: sum(1 for p in places if group(p)[0] == g[0]) for g in GROUPS}
-    chips = (f'<button type="button" class="chip on" data-f="todos">{t(f"Todo ({n})", f"All ({n})")}</button>'
+    chips = (f'<button type="button" class="chip on" data-f="todos">{t(f"Todos {n}", f"All {n}")}</button>'
              + "".join(f'<button type="button" class="chip" data-f="{g[0]}"><span class="dot" style="background:{g[4]}"></span>'
-                       f'{t(f"{g[1]} ({counts[g[0]]})", f"{g[2]} ({counts[g[0]]})")}</button>' for g in GROUPS if counts[g[0]]))
+                       f'{t(f"{g[1]} {counts[g[0]]}", f"{g[2]} {counts[g[0]]}")}</button>' for g in GROUPS if counts[g[0]]))
 
-    def order(ps):  # comer y noche primero, como en el diseño; dentro, alfabético
-        return sorted(ps, key=lambda p: ([g[0] for g in GROUPS].index(group(p)[0]), p["name"].lower()))
+    def order(ps):  # con foto propia y con opiniones primero; luego alfabético
+        return sorted(ps, key=lambda p: (not (p.get("photo") and not p.get("_generic") and not p.get("photo_credit")),
+                                         -(p.get("ratings_count") or 0), not p.get("info"), p["name"].lower()))
 
-    if multi:
-        body = "".join(f'<section class="city">{"<h2>" + e(c) + "</h2>"}<div class="slist">'
-                       f'{"".join(row(p, show_city=False) for p in order(cities[c]))}</div></section>' for c in city_order)
-    else:
-        body = f'<div class="slist">{"".join(row(p, show_city=False) for p in order(places))}</div>'
+    secs = []
+    for g in GROUPS:
+        ps = order([p for p in places if group(p)[0] == g[0]])
+        if not ps:
+            continue
+        cards = "".join(card(p, multi).replace('class="pcard', 'class="pcard extra', 1) if k >= SHOW_PER_GROUP else card(p, multi)
+                        for k, p in enumerate(ps))
+        more = ""
+        if len(ps) > SHOW_PER_GROUP:
+            more = (f'<button type="button" class="seeall" data-g="{g[0]}">'
+                    f'{t(f"Ver los {len(ps)} sitios de {g[1].lower()}", f"See all {len(ps)} {g[2].lower()} places")}</button>')
+        secs.append(f'<section class="gsec" data-g="{g[0]}"><div class="ghead"><span class="dot" style="background:{g[4]}"></span>'
+                    f'{t(g[1], g[2], "h2")}<span class="gnum">{len(ps)}</span></div>'
+                    f'<div class="pgrid">{cards}</div>{more}</section>')
+    body = "".join(secs)
 
     its = {}
     for p in places:
@@ -614,8 +670,9 @@ def destino_page(dest, places, dest_pages):
             "con notas, precios y cómo llegar.")
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "…"
-    lead_es = f"{n} sitios que salen en nuestros itinerarios: dónde comer, qué ver y dónde tomarse algo. Sin trampas para turistas."
-    lead_en = f"{n} places from our itineraries: where to eat, what to see and where to grab a drink. No tourist traps."
+    lead_es = f"{n} sitios para comer, ver y salir. Sin trampas para turistas."
+    lead_en = f"{n} places to eat, see and go out. No tourist traps."
+    hero_img = (f'<img src="{e(hero["photo"])}" alt="{e(name)}" loading="eager">' if hero else "")
 
     return W.head(f"Qué ver y dónde comer en {name}: {n} sitios | YOKA", desc, url,
                   (hero or {}).get("photo") or f"{BASE}/og-image.png", ld, "website",
@@ -624,32 +681,47 @@ def destino_page(dest, places, dest_pages):
 {NAV}
 <main class="wrap">
   <p class="crumbs"><a class="js-lang" href="/">YOKA</a> › <a class="js-lang" href="/sitios/">{t("Sitios", "Places")}</a> › {country_t(c)}</p>
-  {photo_figure(hero, name) if hero else ""}
-  <h1><span data-es="Qué ver y dónde comer en" data-en="What to see and where to eat in">Qué ver y dónde comer en</span> <mark>{e(name)}</mark></h1>
-  {t(lead_es, lead_en, "p", "lead")}
-  <div class="openapp">
-    <a class="btn js-lang" href="/descarga" data-app-path="/sitios/{e(slug)}" data-goatcounter-click="destino-guardar">{t("Llévatelos todos en YOKA", "Take them all with YOKA")}</a>
-    {t("Gratis en iPhone (beta en Android). Guarda los que te gusten en tu viaje y votadlos con el grupo.", "Free on iPhone (beta on Android). Save the ones you like to your trip and vote on them with your group.", "p")}
+  <div class="dhero">{hero_img}
+    <div class="dtitle">{t("Sitios · " + c, "Places · " + COUNTRY_EN.get(c, c), "span", "kicker")}
+      <h1>{e(dest.get("flag") or "")} {e(name)}</h1>{t(lead_es, lead_en, "p", "lead")}</div>
   </div>
+  <a class="btn save js-lang" href="/descarga" data-app-path="/sitios/{e(slug)}" data-goatcounter-click="destino-guardar">{ICON["save"]}{t("Guárdalos en tu viaje", "Save them to your trip")}</a>
   {its_html}
-  <nav class="filters" aria-label="{e('Categorías')}">{chips}</nav>
+  <nav class="filters" aria-label="Categorías">{chips}</nav>
   {body}
   {why(name)}
 </main>
 {W.footer(" · <a class='js-lang' href='/sitios/'>" + t("Más destinos", "More destinations") + "</a>")}
-<script>
-document.querySelectorAll('.filters .chip').forEach(function(b){{
-  b.addEventListener('click', function(){{
-    var f = b.dataset.f;
-    document.querySelectorAll('.filters .chip').forEach(function(x){{ x.classList.toggle('on', x===b); }});
-    document.querySelectorAll('.srow').forEach(function(r){{ r.hidden = f!=='todos' && r.dataset.g!==f; }});
-    document.querySelectorAll('section.city').forEach(function(s){{ s.hidden = !s.querySelector('.srow:not([hidden])'); }});
-  }});
-}});
-</script>
 {W.LANG_JS}
+<script>{DEST_JS}</script>
 </body>
 </html>
+"""
+
+
+DEST_JS = r"""
+(function(){
+var L=function(){return document.documentElement.lang==='en'?'en':'es'};
+function f(sel){
+ document.querySelectorAll('.filters .chip').forEach(function(x){x.classList.toggle('on',x.dataset.f===sel)});
+ document.querySelectorAll('.gsec').forEach(function(s){var on=sel==='todos'||s.dataset.g===sel;s.hidden=!on;s.classList.toggle('all',sel!=='todos')});
+}
+document.querySelectorAll('.filters .chip').forEach(function(b){b.addEventListener('click',function(){f(b.dataset.f)})});
+document.querySelectorAll('.seeall').forEach(function(b){b.addEventListener('click',function(){b.closest('.gsec').classList.add('all')})});
+function mins(s){var a=s.split(':');return +a[0]*60+(+a[1])}
+function now(tz){var r={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){r[x.type]=x.value});return {d:['mo','tu','we','th','fr','sa','su'][['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(r.weekday)],m:(+r.hour%24)*60+(+r.minute)}}
+function paint(){var en=L()==='en';document.querySelectorAll('.cstat').forEach(function(el){
+ var hs,n;try{hs=JSON.parse(el.dataset.hours);n=now(el.dataset.tz)}catch(e){return}
+ if(!(n.d in hs)){el.textContent='';return}
+ var ks=['mo','tu','we','th','fr','sa','su'],prev=ks[(ks.indexOf(n.d)+6)%7],open=null;
+ (hs[prev]||[]).forEach(function(t){var a=mins(t[0]),b=mins(t[1]);if(b<=a&&n.m<b)open=t[1]});
+ (hs[n.d]||[]).forEach(function(t){if(open)return;var a=mins(t[0]),b=mins(t[1]);if(b<=a)b+=1440;if(n.m>=a&&n.m<b)open=t[1]});
+ if(open){el.className='cstat open';el.textContent=(en?'Open · until ':'Abierto · hasta las ')+open.replace(/^0/,'')}
+ else{var nx=null;(hs[n.d]||[]).forEach(function(t){if(!nx&&mins(t[0])>n.m)nx=t[0]});el.className='cstat closed';
+  el.textContent=nx?((en?'Closed · opens ':'Cerrado · abre a las ')+nx.replace(/^0/,'')):(en?'Closed today':'Cerrado hoy')}
+})}
+paint();document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setTimeout(paint,0)})});
+})();
 """
 
 
@@ -803,6 +875,41 @@ a.imain{color:var(--blue);text-decoration:none}
 .gtrack::-webkit-scrollbar{display:none}
 .gtrack img{flex:0 0 100%;scroll-snap-align:start;object-fit:cover}
 .gcount{position:absolute;right:12px;bottom:12px;background:rgba(20,33,61,.85);color:#fff;font-weight:800;font-size:.85rem;padding:5px 11px;border-radius:100px}
+.dhero{position:relative;margin:0 0 56px;border-radius:20px;background:var(--blue);min-height:200px}
+.dhero>img{display:block;width:100%;height:clamp(200px,40vw,320px);object-fit:cover;border-radius:20px;border:2px solid var(--ink)}
+.dtitle{position:absolute;left:14px;right:14px;bottom:-40px;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 6px 20px rgba(20,33,61,.12);display:grid;gap:2px}
+.dtitle .kicker{margin:0}
+.dtitle h1{font-size:clamp(1.9rem,6vw,2.4rem);line-height:1.05;margin:0}
+.dtitle .lead{font-size:.95rem;color:var(--soft);margin:0}
+.destino .btn.save{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:16px;min-height:54px;padding:12px;margin-bottom:12px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem}
+.destino .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.destino .filters::-webkit-scrollbar{display:none}
+.destino .chip{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:100px;flex:none}
+.gsec{margin-bottom:30px}
+.gsec[hidden]{display:none}
+.ghead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ghead h2{font-size:1.45rem;margin:0}
+.gnum{font-weight:800;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pcard{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid #E3E7EF;border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,33,61,.1)}
+.gsec:not(.all) .pcard.extra{display:none}
+.gsec.all .seeall{display:none}
+.cimg{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--chip)}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cimg .lab{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.92);border-radius:100px;padding:3px 8px;font-size:.68rem;font-weight:800;color:var(--ink)}
+.cimg .lab.user{background:var(--yellow)}
+.cbar{height:3px}
+.cbody{display:flex;flex-direction:column;gap:2px;padding:8px 10px 10px;min-width:0}
+.cname{font-weight:800;font-size:.95rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstat{font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstat:empty{display:none}
+.cstat.open{color:#1A7F5A}
+.cstat.closed{color:#C2410C}
+.seeall{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
 .checked{font-size:.85rem;color:var(--muted);margin:8px 0 24px;line-height:1.5}
 """
 
@@ -822,6 +929,10 @@ def main():
     if not places:
         sys.exit("web_places.json está vacío: no toco la web")
     by_slug = {p["slug"]: p for p in places}
+    from collections import Counter
+    uses = Counter(p["photo"] for p in places if p.get("photo") and p.get("photo_credit"))
+    for p in places:
+        p["_generic"] = bool(p.get("photo") and p.get("photo_credit") and uses[p["photo"]] > 1)
     places = sorted(by_slug.values(), key=lambda p: p["name"].lower())
 
     dests = {}
