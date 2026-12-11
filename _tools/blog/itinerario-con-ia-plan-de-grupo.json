@@ -1,0 +1,107 @@
+{
+ "slug": "itinerario-con-ia-plan-de-grupo",
+ "date": "2026-12-13",
+ "draft": true,
+ "cta_url": "/descarga?utm_source=blog&utm_medium=articulo&utm_campaign=ia",
+ "related": [
+  "tailandia-12-dias",
+  "lisboa-3-dias",
+  "vietnam-12-dias"
+ ],
+ "es": {
+  "title": "Cómo hacer el itinerario de tu viaje con IA y convertirlo en el plan de todo el grupo",
+  "h1": "Haz el itinerario con <mark>IA</mark> y conviértelo en el plan del grupo",
+  "seo_title": "Cómo hacer el itinerario de tu viaje con IA y compartirlo con tu grupo | YOKA",
+  "desc": "ChatGPT, Claude, Gemini o la IA que uses: así se pide un buen itinerario, los errores típicos que hay que corregir y cómo convertirlo en un plan día a día con mapa para todo el grupo.",
+  "lead": "Cada vez más gente le pide el viaje a la IA, y lo hace bastante bien: en un minuto tenéis un itinerario de cinco días. El problema viene después: un texto larguísimo que nadie del grupo vuelve a abrir. Así se hace con la IA que uséis y se convierte en un plan que use todo el mundo.",
+  "sections": [
+   [
+    "Vale cualquier IA",
+    "<p>ChatGPT, Claude, Gemini, Copilot… Da igual cuál uséis: lo que cuenta es lo que le pedís. Y si ya tenéis una favorita, seguid con ella.</p>"
+   ],
+   [
+    "Cómo se hace en YOKA, paso a paso",
+    "<ol><li><strong>Planear un viaje nuevo → Con IA.</strong> Elegid las etapas del viaje (o «Sin decidir» si aún no sabéis dónde), cuántos sois y el presupuesto por persona.</li><li><strong>Elegid el ritmo:</strong> Tranquilo (4–6 planes al día, mañanas sin prisa y tiempo libre), Normal (5–8, para ver lo importante sin ir corriendo) o Intenso (7–10, de la mañana a la noche).</li><li><strong>Decid qué os importa más</strong> (hasta 3): gastronomía, cultura y museos, naturaleza, vida nocturna, compras, vistas y fotos, relax o aventura.</li><li><strong>Copiad el prompt.</strong> YOKA os lo da hecho con todo lo anterior. Pegadlo en ChatGPT, Claude o Gemini.</li><li><strong>Pegad la respuesta en YOKA</strong>, entera, aunque lleve texto alrededor, y dadle a «Leer itinerario».</li><li><strong>Revisad antes de crear.</strong> Veis el viaje día a día, con hora y precio aproximado de cada plan. Quitad lo que no os convenza, ponedle nombre y dadle a «Crear viaje». YOKA sitúa cada sitio en el mapa mientras ya miráis el viaje.</li><li><strong>Invitad al grupo con el código del viaje.</strong></li></ol><p>El resultado: todo el plan día a día, con hora, precio y dirección de cada sitio, y la ruta del día en el mapa.</p>"
+   ],
+   [
+    "¿Un día no os convence? Planes con IA",
+    "<p>Dentro del viaje, en cada día aparece «¿Rehacemos este día con IA?». YOKA le pasa a vuestra IA el viaje tal como está y podéis:</p><ul><li><strong>Rellenar días vacíos.</strong></li><li><strong>Rehacer unos días:</strong> elegís los días y le decís qué cambiar.</li><li><strong>Rehacer el viaje entero</strong>, con lo que os gusta y lo que no.</li></ul><p>Lo que añadisteis a mano se queda, todo se puede deshacer y el grupo ve quién lo ha cambiado.</p><p>Y un detalle: YOKA no manda nada a ninguna IA. Sois vosotros quienes copiáis y pegáis, así que elegís qué IA usáis.</p>"
+   ],
+   [
+    "Los tres errores típicos de la IA",
+    "<ul><li><strong>Horarios imposibles:</strong> cinco planes en una mañana, o cruzar la ciudad tres veces al día. Quitad uno de cada tres planes y os sobrará tiempo para lo bueno.</li><li><strong>Sitios cerrados o que ya no existen:</strong> la IA no siempre sabe qué cierra en lunes, qué necesita reserva o qué restaurante ha cerrado. Comprobad horarios y entradas de lo imprescindible.</li><li><strong>No cuenta con el grupo:</strong> el itinerario es de quien lo pidió. Por eso conviene que lo vea el grupo antes de ir: si los demás no han opinado, el segundo día alguien dirá que no quería ir a ese museo.</li></ul>"
+   ],
+   [
+    "Un ejemplo: Tailandia en 12 días",
+    "<p>Nuestro itinerario de Tailandia está en Explorar, listo para copiar a vuestro viaje. Si preferís hacer el vuestro con IA, usadlo para comparar con lo que os proponga.</p><p><a href=\"/itinerarios/tailandia-12-dias\">Tailandia en 12 días</a></p>"
+   ]
+  ],
+  "yoka": "Pedid el itinerario a vuestra IA desde <strong>YOKA</strong>, pegad la respuesta e invitad al grupo con el código. El plan, en un solo sitio y para todo el grupo.",
+  "faq": [
+   [
+    "¿Funciona con cualquier IA?",
+    "Sí: ChatGPT, Claude, Gemini o la que uséis. YOKA os da el texto para pedirlo y vosotros pegáis la respuesta."
+   ],
+   [
+    "¿YOKA envía mis datos a la IA?",
+    "No. YOKA no se conecta a ninguna IA: sois vosotros quienes copiáis el texto en la que elijáis."
+   ],
+   [
+    "¿La IA se puede equivocar con horarios y precios?",
+    "Sí. Usadla para el borrador y comprobad horarios, cierres y entradas de lo imprescindible antes de ir."
+   ],
+   [
+    "¿Los demás tienen que descargarse la app?",
+    "Para ver el plan, sí: entran con el código del viaje."
+   ]
+  ]
+ },
+ "en": {
+  "title": "How to build your trip itinerary with AI and turn it into a plan for the whole group",
+  "h1": "Build your itinerary with <mark>AI</mark> and turn it into the group's plan",
+  "seo_title": "How to build your trip itinerary with AI and share it with your group | YOKA",
+  "desc": "ChatGPT, Claude, Gemini or whichever AI you use: how to ask for a good itinerary, the typical mistakes to fix and how to turn it into a day-by-day plan with a map for the whole group.",
+  "lead": "More and more people ask AI to plan their trip, and it does a pretty good job: in a minute you have a five-day itinerary. The problem comes afterwards: a very long text nobody in the group opens again. Here's how to do it with whichever AI you use and turn it into a plan everyone actually uses.",
+  "sections": [
+   [
+    "Any AI works",
+    "<p>ChatGPT, Claude, Gemini, Copilot… It doesn't matter which one you use: what counts is what you ask for. And if you already have a favourite, stick with it.</p>"
+   ],
+   [
+    "How it works in YOKA, step by step",
+    "<ol><li><strong>Plan a new trip → With AI.</strong> Choose the stops of your trip (or «Undecided» if you don't know where yet), how many of you are going and the budget per person.</li><li><strong>Choose the pace:</strong> Relaxed (4–6 plans a day, slow mornings and free time), Normal (5–8, to see what matters without rushing) or Intense (7–10, from morning to night).</li><li><strong>Say what matters most</strong> (up to 3): food, culture and museums, nature, nightlife, shopping, views and photos, relaxing or adventure.</li><li><strong>Copy the prompt.</strong> YOKA writes it for you with all of the above. Paste it into ChatGPT, Claude or Gemini.</li><li><strong>Paste the answer into YOKA</strong>, all of it, even if it has extra text around it, and tap «Read itinerary».</li><li><strong>Review before creating.</strong> You see the trip day by day, with the time and rough price of each plan. Remove what you don't like, give it a name and tap «Create trip». YOKA puts every place on the map while you're already looking at the trip.</li><li><strong>Invite the group with the trip code.</strong></li></ol><p>The result: the whole plan day by day, with the time, price and address of each place, and the day's route on the map.</p>"
+   ],
+   [
+    "Not sold on a day? AI plans",
+    "<p>Inside the trip, each day shows «Shall we redo this day with AI?». YOKA passes the trip as it stands to your AI and you can:</p><ul><li><strong>Fill empty days.</strong></li><li><strong>Redo some days:</strong> pick the days and tell it what to change.</li><li><strong>Redo the whole trip</strong>, with what you like and what you don't.</li></ul><p>Anything you added by hand stays, everything can be undone and the group can see who changed it.</p><p>One more thing: YOKA doesn't send anything to any AI. You copy and paste yourselves, so you choose which AI to use.</p>"
+   ],
+   [
+    "The three typical AI mistakes",
+    "<ul><li><strong>Impossible schedules:</strong> five plans in one morning, or crossing the city three times a day. Drop one plan in three and you'll have time left for the good stuff.</li><li><strong>Places that are closed or no longer exist:</strong> AI doesn't always know what closes on Mondays, what needs booking or which restaurant has shut. Check opening hours and tickets for the must-sees.</li><li><strong>It doesn't account for the group:</strong> the itinerary belongs to whoever asked for it. That's why the group should see it before you go: if the others haven't had a say, on day two someone will say they never wanted to go to that museum.</li></ul>"
+   ],
+   [
+    "An example: Thailand in 12 days",
+    "<p>Our Thailand itinerary is in Explore, ready to copy to your trip. If you'd rather build your own with AI, use it to compare with what the AI suggests.</p><p><a href=\"/itinerarios/tailandia-12-dias\">Thailand in 12 days</a></p>"
+   ]
+  ],
+  "yoka": "Ask your AI for the itinerary from <strong>YOKA</strong>, paste the answer and invite the group with the code. The plan, in one place and for the whole group.",
+  "faq": [
+   [
+    "Does it work with any AI?",
+    "Yes: ChatGPT, Claude, Gemini or whichever you use. YOKA gives you the text to ask for it and you paste the answer."
+   ],
+   [
+    "Does YOKA send my data to the AI?",
+    "No. YOKA doesn't connect to any AI: you copy the text into the one you choose."
+   ],
+   [
+    "Can the AI get opening hours and prices wrong?",
+    "Yes. Use it for the draft and check opening hours, closures and tickets for the must-sees before you go."
+   ],
+   [
+    "Do the others need to download the app?",
+    "To see the plan, yes: they join with the trip code."
+   ]
+  ]
+ }
+}

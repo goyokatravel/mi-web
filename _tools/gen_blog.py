@@ -2,6 +2,7 @@
 
 Cada artículo es un JSON en _tools/blog/<slug>.json con:
   slug, date (AAAA-MM-DD), related (slugs de itinerarios), cta_url (opcional, p. ej. /descarga?utm_...),
+  draft (opcional, true = página oculta: sin listar, fuera del sitemap y con noindex),
   es / en: title, h1 (puede llevar <mark>), seo_title, desc, lead,
            sections [[título, html]], yoka (html), faq [[pregunta, respuesta]]
 El html de las secciones se escribe a mano: solo <p>, <ul>, <ol>, <li>, <strong>, <a>.
@@ -45,6 +46,12 @@ def load_posts():
     return sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
 
 
+def is_draft(p):
+    """Borrador: se genera la página (para revisarla con el enlace) pero no sale en el blog,
+    ni en «Más del blog», ni en el sitemap, y lleva noindex para que Google no la indexe."""
+    return bool(p.get("draft"))
+
+
 def sections_html(lang):
     return "".join(f"<section><h2>{e(h)}</h2>{body}</section>" for h, body in lang["sections"])
 
@@ -72,12 +79,15 @@ def post_page(p, items_by_slug, posts):
     rel = "".join(W.card(items_by_slug[s]) for s in p.get("related", []) if s in items_by_slug)
     rel_html = (f'<section class="related">{t("Itinerarios para inspirarte", "Itineraries to inspire you", "h2")}'
                 f'<div class="grid">{rel}</div></section>') if rel else ""
-    more = [q for q in posts if q["slug"] != p["slug"]][:3]
+    more = [q for q in posts if q["slug"] != p["slug"] and not is_draft(q)][:3]
     more_html = ""
     if more:
         cards = "".join(post_card(q) for q in more)
         more_html = f'<section class="more-posts">{t("Más del blog", "More from the blog", "h2")}<div class="post-list">{cards}</div></section>'
-    return W.head(es["seo_title"], es["desc"], url, f"{BASE}/og-image.png", ld, "article", CSS) + f"""
+    head = W.head(es["seo_title"], es["desc"], url, f"{BASE}/og-image.png", ld, "article", CSS)
+    if is_draft(p):
+        head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
+    return head + f"""
 <body class="blog">
 {nav()}
 <main class="wrap">
@@ -149,15 +159,16 @@ def update_sitemap(posts):
 
 
 def main():
-    posts = load_posts()
+    all_posts = load_posts()
+    posts = [p for p in all_posts if not is_draft(p)]
     raw = json.load(open(W.DATA, encoding="utf-8"))
     items_by_slug = {i["slug"]: i for i in raw if i.get("slug")}
     os.makedirs(OUT, exist_ok=True)
-    for p in posts:
+    for p in all_posts:
         open(f"{OUT}/{p['slug']}.html", "w", encoding="utf-8").write(post_page(p, items_by_slug, posts))
     open(f"{OUT}/index.html", "w", encoding="utf-8").write(index_page(posts))
     update_sitemap(posts)
-    print(f"ok: {len(posts)} artículos")
+    print(f"ok: {len(posts)} artículos publicados, {len(all_posts) - len(posts)} borradores")
 
 
 if __name__ == "__main__":
