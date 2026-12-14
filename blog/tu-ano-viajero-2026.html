@@ -89,7 +89,114 @@ function toggleNav(){
 <main class="wrap">
   <p class="crumbs"><a class="js-lang" href="/">YOKA</a> › <a class="js-lang" href="/blog/">Blog</a> › <span class="date"><span data-es="20 de diciembre de 2026" data-en="December 20, 2026">20 de diciembre de 2026</span></span></p>
   <h1><span class="l-es">Tu <mark>año viajero 2026</mark> en números</span><span class="l-en">Your <mark>2026 travel year</mark> in numbers</span></h1>
-  <div class="l-es"><p class="lead">Tu app de música ya te ha dicho qué canción pusiste 300 veces. Ahora te toca el resumen que importa: el de tus viajes. Coged papel, abrid las fotos del año y contestad en grupo. Spoiler: los números no salen tan dignos como creéis.</p></div><div class="l-en"><p class="lead">Your music app has already told you which song you played 300 times. Now it&#x27;s time for the recap that matters: your trips. Grab some paper, open this year&#x27;s photos and answer as a group. Spoiler: the numbers won&#x27;t be as dignified as you think.</p></div>
+  <div class="l-es"><p class="lead">Tu app de música ya te ha dicho qué canción pusiste 300 veces. Ahora te toca el resumen que importa: el de tus viajes. Coged papel, abrid las fotos del año y contestad en grupo. Spoiler: los números no salen tan dignos como creéis.</p></div><div class="l-en"><p class="lead">Your music app has already told you which song you played 300 times. Now it&#x27;s time for the recap that matters: your trips. Grab some paper, open this year&#x27;s photos and answer as a group. Spoiler: the numbers won&#x27;t be as dignified as you think.</p></div><section class="yq" id="yq" aria-live="polite">
+<style>
+.yq{background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);padding:22px 18px;margin:6px 0 34px}
+.yq *{box-sizing:border-box}
+.yq h2,.yq .yq-q{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.01em}
+.yq .yq-kicker{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;border-radius:100px;padding:4px 12px;font-size:.85rem;margin-bottom:10px}
+.yq h2{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.1;margin:0 0 8px;color:#fff}
+.yq h2 mark{background:none;color:var(--yellow)}
+.yq p{color:#E3EFFB;margin:0 0 16px}
+.yq .yq-btn{display:inline-block;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);font:800 1.05rem Nunito,system-ui,sans-serif;border-radius:100px;padding:12px 26px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
+.yq .yq-btn.alt{background:#fff}
+.yq .yq-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.yq .yq-bar{height:10px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden;margin:4px 0 6px}
+.yq .yq-bar i{display:block;height:100%;background:var(--yellow);border-radius:10px;transition:width .25s}
+.yq .yq-count{font-size:.85rem;font-weight:700;color:#CDE8FF;margin-bottom:12px}
+.yq .yq-q{font-size:clamp(1.25rem,4.4vw,1.6rem);line-height:1.2;margin:0 0 16px;color:#fff}
+.yq .yq-opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.yq .yq-opt{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:14px 10px;font:800 1rem Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink);min-height:58px}
+.yq .yq-opt:hover{background:#FFF6B8}
+.yq .yq-opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.yq .yq-back{background:none;border:0;color:#CDE8FF;font:700 .9rem Nunito,sans-serif;margin-top:14px;cursor:pointer;padding:4px 0}
+.yq canvas{display:block;width:min(100%,340px);height:auto;margin:4px auto 16px;border-radius:18px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.yq .yq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.yq .yq-cta{color:var(--yellow);font-weight:800;text-decoration:none}
+.yq .yq-note{font-size:.85rem;color:#CDE8FF;text-align:center;margin:12px 0 0}
+@media(max-width:380px){.yq .yq-opts{grid-template-columns:1fr}}
+</style>
+<div id="yq-body"></div>
+<script>
+(function(){
+var T={
+es:{kicker:"Minijuego · 1 minuto",title:"¿Qué año ha sido tu <mark>2026</mark>?",intro:"13 preguntas rápidas sobre tus viajes del año. Al final te decimos qué año ha sido, con tu tarjeta lista para subir a historias.",start:"Empezar",of:" de ",back:"← Anterior",yours:"Tu 2026 ha sido…",dl:"Guardar para historias",again:"Repetir",note:"Guárdala, súbela a historias y etiqueta a quien tenga que verla.",cardTop:"MI 2026 HA SIDO",cardQ:"¿Y el tuyo?",stats:["Países","Idiomas","Souvenirs"],file:"mi-2026-yoka.png",cta:"Que 2027 no sea otro «habría que ir»: cread el viaje en YOKA →"},
+en:{kicker:"Mini game · 1 minute",title:"What kind of year was your <mark>2026</mark>?",intro:"13 quick questions about this year's trips. At the end we'll tell you what kind of year it was, with a card ready for your stories.",start:"Start",of:" of ",back:"← Back",yours:"Your 2026 was…",dl:"Save for stories",again:"Play again",note:"Save it, post it to your stories and tag whoever needs to see it.",cardTop:"MY 2026 WAS",cardQ:"What about yours?",stats:["Countries","Languages","Souvenirs"],file:"my-2026-yoka.png",cta:"Don't let 2027 be another «we should go»: create the trip in YOKA →"}};
+var S={es:["Ninguna","1 o 2","De 3 a 5","He perdido la cuenta"],en:["None","1 or 2","3 to 5","I've lost count"]};
+var Q=[
+{es:"¿A cuántos países has viajado este año?",en:"How many countries did you travel to this year?",o:{es:["Ninguno","1","2 o 3","4 o más"],en:["None","1","2 or 3","4 or more"]},p:{pasaporte:[0,0,1,3],aqui:[1,2,1,0],habria:[2,0,0,0]},stat:0},
+{es:"¿Cuántas escapadas has hecho cerca de casa?",en:"How many getaways did you take close to home?",o:{es:["Ninguna","1 o 2","De 3 a 5","Más de 5"],en:["None","1 or 2","3 to 5","More than 5"]},p:{aqui:[0,1,2,3],habria:[1,0,0,0]}},
+{es:"¿Cuántas noches has dormido fuera de casa?",en:"How many nights did you sleep away from home?",o:{es:["Menos de 5","De 5 a 15","De 15 a 30","Más de 30"],en:["Fewer than 5","5 to 15","15 to 30","More than 30"]},p:{maletas:[0,1,2,3],habria:[1,0,0,0]}},
+{es:"¿En cuántos idiomas has aprendido a decir «hola»?",en:"In how many languages did you learn to say «hello»?",o:{es:["Ninguno","1 o 2","De 3 a 5","6 o más"],en:["None","1 or 2","3 to 5","6 or more"]},p:{hola:[0,1,2,3]},stat:1},
+{es:"¿Cuántas veces has señalado la carta y dicho «esto» sin saber qué pedías?",en:"How many times did you point at the menu and say «this» with no idea what you were ordering?",p:{carta:[0,1,2,3]}},
+{es:"¿Cuántas veces te has quedado sin efectivo justo donde no aceptaban tarjeta?",en:"How many times did you run out of cash exactly where they didn't take cards?",p:{efectivo:[0,1,2,3]}},
+{es:"¿Cuántas veces has dicho «este es el último gasto del viaje»?",en:"How many times did you say «this is the last thing I'm buying this trip»?",p:{ultimo:[0,1,2,3]}},
+{es:"¿Cuántos trenes, buses o vuelos has estado a punto de perder?",en:"How many trains, buses or flights did you nearly miss?",o:{es:["Ninguno","1 o 2","De 3 a 5","He perdido la cuenta"],en:["None","1 or 2","3 to 5","I've lost count"]},p:{tren:[0,1,2,3]}},
+{es:"¿Cuántos souvenirs has comprado solo porque tu amigo se compró el mismo?",en:"How many souvenirs did you buy just because your friend bought the same one?",o:{es:["Ninguno","1 o 2","De 3 a 5","Tenemos colección"],en:["None","1 or 2","3 to 5","We have a collection"]},p:{souvenir:[0,1,2,3]},stat:2},
+{es:"¿Cuántas veces ibais a por «algo rápido» y acabasteis dos horas en una terraza?",en:"How many times did you go for «something quick» and end up two hours on a terrace?",p:{terraza:[0,1,2,3]}},
+{es:"¿Cuántas veces os habéis perdido siguiendo al que «se sabía el camino»?",en:"How many times did you get lost following the one who «knew the way»?",p:{camino:[0,1,2,3]}},
+{es:"¿Cuántas fotos de grupo han salido con alguien con los ojos cerrados?",en:"How many group photos had someone with their eyes shut?",o:{es:["Ninguna","Alguna","Bastantes","En todas"],en:["None","A few","Quite a lot","All of them"]},p:{foto:[0,1,2,3]}},
+{es:"¿Cuántos viajes se han quedado en «habría que ir»?",en:"How many trips stayed a «we should go»?",o:{es:["Ninguno","1 o 2","De 3 a 5","Ya ni los contamos"],en:["None","1 or 2","3 to 5","We've stopped counting"]},p:{habria:[0,1,2,3]}}];
+var R={
+pasaporte:{e:"🛂",es:["El año del pasaporte sin descanso","Más sellos que días libres. Tu pasaporte pide vacaciones."],en:["The year of the passport with no rest","More stamps than days off. Your passport needs a holiday."]},
+aqui:{e:"🚗",es:["El año de «aquí al lado también es viajar»","Escapadas de finde, pueblos a una hora y cero aeropuertos. Y lo has disfrutado igual."],en:["The year of «close by counts as travelling»","Weekend getaways, villages an hour away and zero airports. And you loved it just the same."]},
+maletas:{e:"🧳",es:["El año de las maletas a medio deshacer","Volvías, lavadora y otra vez fuera. La maleta ya vive abierta en tu cuarto."],en:["The year of the half-unpacked suitcase","Back home, one wash and off again. Your suitcase now lives open in your room."]},
+hola:{e:"👋",es:["El año del «hola» en 7 idiomas","Saludas en medio mundo. Lo de «gracias» ya para 2027."],en:["The year of «hello» in 7 languages","You can greet half the world. «Thank you» can wait for 2027."]},
+carta:{e:"👉",es:["El año de señalar la carta","«Esto». No sabías qué era. Estaba buenísimo (casi siempre)."],en:["The year of pointing at the menu","«This one». No idea what it was. It was delicious (mostly)."]},
+efectivo:{e:"💸",es:["El año del efectivo cero","Siempre sin billetes, justo en el sitio que solo aceptaba efectivo."],en:["The year of zero cash","Never any notes on you, always at the place that only took cash."]},
+ultimo:{e:"🛍️",es:["El año del «último gasto, lo juro»","Lo dijiste en cada viaje. Varias veces al día."],en:["The year of «last thing I'm buying, I swear»","You said it on every trip. Several times a day."]},
+tren:{e:"🏃",es:["El año del tren por los pelos","Corriendo por andenes y puertas de embarque. Llegaste. Por poco."],en:["The year of the train by a whisker","Sprinting down platforms and to gates. You made it. Just."]},
+souvenir:{e:"🧲",es:["El año del souvenir repetido","Tu amigo se compró uno y tú también. Ahora tenéis imanes a juego."],en:["The year of the matching souvenir","Your friend bought one, so did you. Now you have matching magnets."]},
+terraza:{e:"☀️",es:["El año de «algo rápido» (2 horas de terraza)","Ibais a tomar algo rápido. Os echaron al cerrar."],en:["The year of «something quick» (2 hours on a terrace)","You were just grabbing something quick. They kicked you out at closing time."]},
+camino:{e:"🧭",es:["El año de seguir al que «se sabía el camino»","No se lo sabía. Pero descubristeis calles que no salen en ninguna guía."],en:["The year of following the one who «knew the way»","They didn't. But you found streets no guidebook mentions."]},
+foto:{e:"😑",es:["El año de la foto con los ojos cerrados","Cien fotos de grupo y en todas alguien parpadeando. Siempre el mismo."],en:["The year of the eyes-closed photo","A hundred group photos and someone blinking in every one. Always the same person."]},
+habria:{e:"📝",es:["El año del «habría que ir»","Muchos planes en la sobremesa y pocos billetes. 2027 es el año de cerrarlo."],en:["The year of «we should go»","Lots of plans over dinner, very few tickets. 2027 is the year to make it happen."]}};
+var body=document.getElementById("yq-body"),ans=[],i=-1,res=null;
+function L(){return document.documentElement.lang==="en"?"en":"es"}
+function gc(p){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,event:true})}catch(e){}}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){var l=L(),t=T[l];
+ if(i<0){body.innerHTML='<span class="yq-kicker">'+t.kicker+'</span><h2>'+t.title+'</h2><p>'+t.intro+'</p><button class="yq-btn" id="yq-go">'+t.start+'</button>';
+  document.getElementById("yq-go").onclick=function(){i=0;ans=[];gc("juego-2026/empezar");render()};return}
+ if(i<Q.length){var q=Q[i],o=(q.o||S)[l]||S[l],h='<div class="yq-bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="yq-count">'+(i+1)+t.of+Q.length+'</div><div class="yq-q">'+esc(q[l])+'</div><div class="yq-opts">';
+  for(var k=0;k<4;k++)h+='<button class="yq-opt" data-k="'+k+'">'+esc(o[k])+'</button>';
+  h+='</div>'+(i>0?'<button class="yq-back" id="yq-back">'+t.back+'</button>':'');body.innerHTML=h;
+  body.querySelectorAll(".yq-opt").forEach(function(b){b.onclick=function(){ans[i]=+b.dataset.k;i++;if(i===Q.length){res=score();gc("juego-2026/resultado/"+res)}render()}});
+  var bk=document.getElementById("yq-back");if(bk)bk.onclick=function(){i--;render()};return}
+ var r=R[res];body.innerHTML='<span class="yq-kicker">'+t.yours+'</span><h2>'+r.e+' '+esc(r[l][0])+'</h2><p>'+esc(r[l][1])+'</p><canvas id="yq-c" width="1080" height="1920"></canvas><div class="yq-actions"><button class="yq-btn" id="yq-dl">'+t.dl+'</button><button class="yq-btn alt" id="yq-again">'+t.again+'</button></div><p class="yq-note">'+t.note+'</p><p class="yq-note"><a class="yq-cta" href="/descarga?utm_source=blog&amp;utm_medium=juego&amp;utm_campaign=anoviajero" data-goatcounter-click="clic-descarga-juego-2026">'+t.cta+'</a></p>';
+ draw(document.getElementById("yq-c"),r,l);
+ document.getElementById("yq-again").onclick=function(){i=0;ans=[];render()};
+ document.getElementById("yq-dl").onclick=function(){save(document.getElementById("yq-c"),t.file)}}
+function score(){var s={},k;for(k in R)s[k]=0;Q.forEach(function(q,n){for(var r in q.p)s[r]+=q.p[r][ans[n]]});
+ var m=-1,top=[];for(k in s){if(s[k]>m){m=s[k];top=[k]}else if(s[k]===m)top.push(k)}return top[Math.floor(Math.random()*top.length)]}
+function wrap(c,txt,x,y,w,lh,max){var words=txt.split(" "),line="",lines=[];words.forEach(function(wd){var t=line?line+" "+wd:wd;if(c.measureText(t).width>w&&line){lines.push(line);line=wd}else line=t});if(line)lines.push(line);
+ if(max&&lines.length>max)lines=lines.slice(0,max);lines.forEach(function(ln,n){c.fillText(ln,x,y+n*lh)});return lines.length*lh}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function draw(cv,r,l){var c=cv.getContext("2d"),t=T[l],B="#0174D9",Y="#FFDC01",I="#14213D";
+ function go(){c.fillStyle=B;c.fillRect(0,0,1080,1920);
+  c.fillStyle=Y;for(var d=0;d<9;d++){c.beginPath();c.arc(840+d*34,150-d*12,9,0,7);c.fill();c.beginPath();c.arc(60+d*34,1740+d*10,9,0,7);c.fill()}
+  c.textAlign="left";c.fillStyle=Y;rr(c,90,250,470,76,38);c.fill();c.fillStyle=I;c.font="800 40px Nunito, sans-serif";c.fillText(t.cardTop,130,302);
+  c.font="170px serif";c.fillText(r.e,90,530);
+  c.fillStyle="#fff";c.font="800 88px 'Bricolage Grotesque', sans-serif";var h=wrap(c,r[l][0],90,670,900,98,4);
+  c.fillStyle="#E3EFFB";c.font="600 44px Nunito, sans-serif";wrap(c,r[l][1],90,670+h+30,900,58,3);
+  var yS=1250;for(var s=0;s<3;s++){var x=90+s*305;c.fillStyle="#fff";rr(c,x,yS,280,180,28);c.fill();c.strokeStyle=I;c.lineWidth=5;c.stroke();
+   var qi=Q.findIndex(function(q){return q.stat===s}),o=(Q[qi].o||S)[l][ans[qi]];c.fillStyle=I;c.font="800 30px Nunito, sans-serif";c.fillText(t.stats[s].toUpperCase(),x+26,yS+56);
+   c.font="800 40px 'Bricolage Grotesque', sans-serif";wrap(c,o,x+26,yS+112,232,46,2)}
+  c.fillStyle=Y;rr(c,90,1480,900,180,36);c.fill();c.strokeStyle=I;c.stroke();
+  c.fillStyle=I;c.font="800 52px 'Bricolage Grotesque', sans-serif";c.fillText(t.cardQ,290,1560);c.font="700 40px Nunito, sans-serif";c.fillText("goyokatravel.com",290,1618);
+  if(logo.complete&&logo.naturalWidth){c.save();rr(c,120,1505,130,130,26);c.clip();c.drawImage(logo,120,1505,130,130);c.restore()}}
+ var logo=new Image();logo.onload=go;logo.onerror=go;logo.src="/logo-512.png";
+ if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load("800 40px 'Bricolage Grotesque'"),document.fonts.load("800 40px Nunito"),document.fonts.load("600 40px Nunito")]).then(go,go)}else go()}
+function save(cv,name){cv.toBlob(function(b){var f;try{f=new File([b],name,{type:"image/png"})}catch(e){}
+ gc("juego-2026/guardar");
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}
+ var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)},"image/png")}
+var prev=window.YOKA_ON_LANG;window.YOKA_ON_LANG=function(l){if(prev)prev(l);render()};
+render();
+})();
+</script>
+</section>
+
   <article class="post-body"><div class="l-es"><section><h2>Los básicos</h2><ul><li><strong>¿A cuántos países viajaste este año?</strong> Las escalas de aeropuerto no cuentan. O sí, si el café de Fráncfort fue memorable.</li><li><strong>¿Cuántas ciudades nuevas?</strong></li><li><strong>¿Cuántas noches dormiste fuera de casa?</strong> Incluidas las del sofá de un amigo.</li><li><strong>¿Cuántos kilómetros?</strong> A ojo. Nadie lo va a comprobar.</li></ul></section><section><h2>Idiomas y supervivencia</h2><ul><li><strong>¿En cuántos idiomas aprendiste a decir «hola»?</strong> ¿Y en cuántos se te olvidó al día siguiente?</li><li><strong>¿Cuántas veces dijiste «gracias» en el idioma del país anterior?</strong></li><li><strong>¿Cuántas veces señalaste la carta y dijiste «esto» sin saber lo que pedías?</strong></li><li><strong>¿Cuántas veces el traductor del móvil te salvó la vida?</strong></li></ul></section><section><h2>Dinero y desastres</h2><ul><li><strong>¿Cuántas veces te quedaste sin efectivo justo donde no aceptaban tarjeta?</strong></li><li><strong>¿Cuántas veces dijiste «este es el último gasto del viaje»?</strong></li><li><strong>¿Cuántos trenes, buses o vuelos estuviste a punto de perder?</strong> ¿Y cuántos perdiste de verdad?</li><li><strong>¿Cuántas cosas te dejaste en un hotel?</strong> El cargador cuenta doble.</li></ul></section><section><h2>Lo que se hace en grupo</h2><ul><li><strong>¿Cuántos souvenirs compraste solo porque tu amigo se compró el mismo?</strong></li><li><strong>¿Cuántas veces dijisteis «vamos a por algo rápido» y acabasteis dos horas en una terraza?</strong></li><li><strong>¿Cuántas fotos de grupo salieron con alguien con los ojos cerrados?</strong></li><li><strong>¿Cuántas veces os perdisteis siguiendo al que «se sabía el camino»?</strong></li><li><strong>¿Cuántos viajes se quedaron en «habría que ir»?</strong> Apuntad el que más veces salió: es el candidato para 2027.</li></ul></section><section><h2>Empezad por los países</h2><p>La primera pregunta os la responde YOKA: en <strong>Mis países</strong> tenéis en un mapa todos los países donde habéis estado. Marcad los de 2026 que falten y comparad con el grupo quién gana este año.</p></section><section><h2>Y ahora, el primer viaje de 2027</h2><p>Con el resumen hecho, toca lo importante: que el viaje de «habría que ir» se haga de verdad.</p><ul><li><strong>Mirad el calendario:</strong> el primer puente largo de 2027 es Semana Santa, del jueves 25 al domingo 28 de marzo en la mayoría de comunidades. En Madrid, San José cae en viernes 19, justo la semana antes.</li><li><strong>Cread el viaje esa misma noche:</strong> con destino y fechas, aunque sean aproximadas. Un viaje creado es un viaje que se hace.</li></ul><p><a href="/itinerarios/japon-11-dias">Japón en 11 días</a> · <a href="/itinerarios/sevilla-3-dias">Sevilla en 3 días</a> · <a href="/itinerarios/roma-5-dias">Roma en 5 días</a></p></section></div><div class="l-en"><section><h2>The basics</h2><ul><li><strong>How many countries did you travel to this year?</strong> Airport layovers don't count. Unless that coffee in Frankfurt was memorable.</li><li><strong>How many new cities?</strong></li><li><strong>How many nights did you sleep away from home?</strong> A friend's sofa included.</li><li><strong>How many kilometres?</strong> Roughly. Nobody's checking.</li></ul></section><section><h2>Languages and survival</h2><ul><li><strong>In how many languages did you learn to say «hello»?</strong> And how many had you forgotten the next day?</li><li><strong>How many times did you say «thank you» in the previous country's language?</strong></li><li><strong>How many times did you point at the menu and say «this» with no idea what you were ordering?</strong></li><li><strong>How many times did your phone's translator save your life?</strong></li></ul></section><section><h2>Money and mishaps</h2><ul><li><strong>How many times did you run out of cash exactly where they didn't take cards?</strong></li><li><strong>How many times did you say «this is the last thing I'm buying this trip»?</strong></li><li><strong>How many trains, buses or flights did you nearly miss?</strong> And how many did you actually miss?</li><li><strong>How many things did you leave behind in a hotel?</strong> Chargers count double.</li></ul></section><section><h2>What happens in a group</h2><ul><li><strong>How many souvenirs did you buy just because your friend bought the same one?</strong></li><li><strong>How many times did you say «let's grab something quick» and end up two hours on a terrace?</strong></li><li><strong>How many group photos had someone with their eyes shut?</strong></li><li><strong>How many times did you get lost following the one who «knew the way»?</strong></li><li><strong>How many trips stayed a «we should go»?</strong> Write down the one that came up most: it's the candidate for 2027.</li></ul></section><section><h2>Start with the countries</h2><p>YOKA answers the first question for you: <strong>My countries</strong> shows on a map every country you've been to. Add any 2026 ones that are missing and compare with the group to see who wins this year.</p></section><section><h2>And now, the first trip of 2027</h2><p>With the recap done, on to the important part: making the «we should go» trip actually happen.</p><ul><li><strong>Check the calendar:</strong> the first long weekend of 2027 in Spain is Easter, Thursday 25 to Sunday 28 March in most regions. In Madrid, Saint Joseph's Day falls on Friday 19, the week before.</li><li><strong>Create the trip that same night:</strong> with a destination and dates, even rough ones. A trip that's created is a trip that happens.</li></ul><p><a href="/itinerarios/japon-11-dias">Japan in 11 days</a> · <a href="/itinerarios/sevilla-3-dias">Seville in 3 days</a> · <a href="/itinerarios/roma-5-dias">Rome in 5 days</a></p></section></div></article>
   <section class="why">
     <h2 data-es="Todo el viaje en un solo sitio" data-en="The whole trip in one place">Todo el viaje en un solo sitio</h2>

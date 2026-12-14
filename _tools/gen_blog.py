@@ -2,6 +2,7 @@
 
 Cada artículo es un JSON en _tools/blog/<slug>.json con:
   slug, date (AAAA-MM-DD), related (slugs de itinerarios), cta_url (opcional, p. ej. /descarga?utm_...),
+  widget (opcional, ruta a un .html con un bloque interactivo que va tras la entradilla),
   draft (opcional, true = página oculta: sin listar, fuera del sitemap y con noindex),
   es / en: title, h1 (puede llevar <mark>), seo_title, desc, lead,
            sections [[título, html]], yoka (html), faq [[pregunta, respuesta]]
@@ -61,6 +62,12 @@ def faq_html(lang, title):
     return f"<h2>{title}</h2>{items}"
 
 
+def widget_html(p):
+    """Bloque interactivo opcional (html + css + js en un archivo) que va entre la entradilla y el artículo."""
+    w = p.get("widget")
+    return open(w, encoding="utf-8").read() if w else ""
+
+
 def post_page(p, items_by_slug, posts):
     es, en = p["es"], p["en"]
     url = f"{BASE}/blog/{p['slug']}"
@@ -93,7 +100,7 @@ def post_page(p, items_by_slug, posts):
 <main class="wrap">
   <p class="crumbs"><a class="js-lang" href="/">YOKA</a> › <a class="js-lang" href="/blog/">Blog</a> › <span class="date">{date_t(p['date'])}</span></p>
   <h1>{both(es['h1'], en['h1'], 'span')}</h1>
-  {both(f'<p class="lead">{e(es["lead"])}</p>', f'<p class="lead">{e(en["lead"])}</p>')}
+  {both(f'<p class="lead">{e(es["lead"])}</p>', f'<p class="lead">{e(en["lead"])}</p>')}{widget_html(p)}
   <article class="post-body">{both(sections_html(es), sections_html(en))}</article>
   <section class="why">
     {t("Todo el viaje en un solo sitio", "The whole trip in one place", "h2")}
