@@ -9,26 +9,38 @@
   "roma-5-dias"
  ],
  "es": {
-  "title": "Tu año viajero 2026: el resumen con tus amigos y el primer viaje de 2027",
-  "h1": "Tu <mark>año viajero 2026</mark>: el resumen con tus amigos",
-  "seo_title": "Tu año viajero 2026: haz el resumen con tus amigos | YOKA",
-  "desc": "Seis preguntas para hacer el resumen viajero de 2026 con tu grupo, desde los países nuevos hasta el plan que salió fatal, y cómo elegir entre todos el primer viaje de 2027.",
-  "lead": "Todo el mundo hace su resumen del año con la música. Nosotros proponemos el de los viajes, que se disfruta más en grupo. Sacadlo en la cena de Navidad con los amigos: seis preguntas y, al final, el primer viaje de 2027 decidido.",
+  "title": "Tu año viajero 2026: el resumen que nadie más te va a hacer",
+  "h1": "Tu <mark>año viajero 2026</mark> en números",
+  "seo_title": "Tu año viajero 2026: el resumen de tus viajes con amigos | YOKA",
+  "desc": "¿A cuántos países fuiste? ¿Cuántas veces te quedaste sin efectivo? ¿Cuántos souvenirs compraste solo porque tu amigo se compró el mismo? El resumen de tu año viajero, para hacerlo con tu grupo.",
+  "lead": "Tu app de música ya te ha dicho qué canción pusiste 300 veces. Ahora te toca el resumen que importa: el de tus viajes. Coged papel, abrid las fotos del año y contestad en grupo. Spoiler: los números no salen tan dignos como creéis.",
   "sections": [
    [
-    "Las seis preguntas del año",
-    "<ol><li><strong>¿Cuántos países y ciudades nuevas?</strong> Contad solo los que habéis pisado de verdad. Las escalas de aeropuerto no cuentan (o sí, eso lo decidís vosotros).</li><li><strong>¿El mejor plan del año?</strong> Uno por persona. Vale cualquier cosa: un mirador, un bar o una tarde sin hacer nada.</li><li><strong>¿La mejor comida?</strong> El sitio al que volveríais solo por ese plato.</li><li><strong>¿El plan que salió fatal?</strong> El tren perdido, la lluvia en la playa o el restaurante «buenísimo» que no lo era. Suelen ser las mejores historias.</li><li><strong>¿Qué viaje se quedó en «habría que ir»?</strong> Ese que salió mil veces y nunca se cerró. Apuntadlo: es candidato para 2027.</li><li><strong>¿Quién ha viajado más?</strong> Sin premios, solo para que quede constancia.</li></ol>"
+    "Los básicos",
+    "<ul><li><strong>¿A cuántos países viajaste este año?</strong> Las escalas de aeropuerto no cuentan. O sí, si el café de Fráncfort fue memorable.</li><li><strong>¿Cuántas ciudades nuevas?</strong></li><li><strong>¿Cuántas noches dormiste fuera de casa?</strong> Incluidas las del sofá de un amigo.</li><li><strong>¿Cuántos kilómetros?</strong> A ojo. Nadie lo va a comprobar.</li></ul>"
    ],
    [
-    "Vuestro año en Mis países",
-    "<p>En YOKA, <strong>Mis países</strong> os enseña en un mapa los países donde habéis estado. Marcad los que os falten de 2026 y tendréis la primera pregunta respondida en un minuto.</p>"
+    "Idiomas y supervivencia",
+    "<ul><li><strong>¿En cuántos idiomas aprendiste a decir «hola»?</strong> ¿Y en cuántos se te olvidó al día siguiente?</li><li><strong>¿Cuántas veces dijiste «gracias» en el idioma del país anterior?</strong></li><li><strong>¿Cuántas veces señalaste la carta y dijiste «esto» sin saber lo que pedías?</strong></li><li><strong>¿Cuántas veces el traductor del móvil te salvó la vida?</strong></li></ul>"
    ],
    [
-    "El primer viaje de 2027",
-    "<p>Con el resumen hecho, toca lo importante: elegir el siguiente. Para que no se quede en otro «habría que ir»:</p><ul><li><strong>Partid del viaje pendiente:</strong> el de la pregunta 5 ya tiene medio grupo convencido.</li><li><strong>Mirad el calendario:</strong> el primer puente largo de 2027 es Semana Santa, del jueves 25 al domingo 28 de marzo en la mayoría de comunidades. En Madrid, San José cae en viernes 19, justo la semana antes.</li><li><strong>Cread el viaje esa misma noche:</strong> con destino y fechas, aunque sean aproximadas. Un viaje creado es un viaje que se hace.</li></ul><p><a href=\"/itinerarios/japon-11-dias\">Japón en 11 días</a> · <a href=\"/itinerarios/sevilla-3-dias\">Sevilla en 3 días</a> · <a href=\"/itinerarios/roma-5-dias\">Roma en 5 días</a></p>"
+    "Dinero y desastres",
+    "<ul><li><strong>¿Cuántas veces te quedaste sin efectivo justo donde no aceptaban tarjeta?</strong></li><li><strong>¿Cuántas veces dijiste «este es el último gasto del viaje»?</strong></li><li><strong>¿Cuántos trenes, buses o vuelos estuviste a punto de perder?</strong> ¿Y cuántos perdiste de verdad?</li><li><strong>¿Cuántas cosas te dejaste en un hotel?</strong> El cargador cuenta doble.</li></ul>"
+   ],
+   [
+    "Lo que se hace en grupo",
+    "<ul><li><strong>¿Cuántos souvenirs compraste solo porque tu amigo se compró el mismo?</strong></li><li><strong>¿Cuántas veces dijisteis «vamos a por algo rápido» y acabasteis dos horas en una terraza?</strong></li><li><strong>¿Cuántas fotos de grupo salieron con alguien con los ojos cerrados?</strong></li><li><strong>¿Cuántas veces os perdisteis siguiendo al que «se sabía el camino»?</strong></li><li><strong>¿Cuántos viajes se quedaron en «habría que ir»?</strong> Apuntad el que más veces salió: es el candidato para 2027.</li></ul>"
+   ],
+   [
+    "Empezad por los países",
+    "<p>La primera pregunta os la responde YOKA: en <strong>Mis países</strong> tenéis en un mapa todos los países donde habéis estado. Marcad los de 2026 que falten y comparad con el grupo quién gana este año.</p>"
+   ],
+   [
+    "Y ahora, el primer viaje de 2027",
+    "<p>Con el resumen hecho, toca lo importante: que el viaje de «habría que ir» se haga de verdad.</p><ul><li><strong>Mirad el calendario:</strong> el primer puente largo de 2027 es Semana Santa, del jueves 25 al domingo 28 de marzo en la mayoría de comunidades. En Madrid, San José cae en viernes 19, justo la semana antes.</li><li><strong>Cread el viaje esa misma noche:</strong> con destino y fechas, aunque sean aproximadas. Un viaje creado es un viaje que se hace.</li></ul><p><a href=\"/itinerarios/japon-11-dias\">Japón en 11 días</a> · <a href=\"/itinerarios/sevilla-3-dias\">Sevilla en 3 días</a> · <a href=\"/itinerarios/roma-5-dias\">Roma en 5 días</a></p>"
    ]
   ],
-  "yoka": "Mirad vuestro año en <strong>Mis países</strong>, cread el primer viaje de 2027 e invitad al grupo con el código. Ideas para empezar, en Explorar.",
+  "yoka": "Mirad vuestros países del año en <strong>Mis países</strong>, cread el primer viaje de 2027 e invitad al grupo con el código. Así el año que viene el resumen sale todavía mejor.",
   "faq": [
    [
     "¿Cómo veo los países que he visitado en YOKA?",
@@ -41,26 +53,38 @@
   ]
  },
  "en": {
-  "title": "Your 2026 travel year: the recap with your friends and the first trip of 2027",
-  "h1": "Your <mark>2026 travel year</mark>: the recap with your friends",
-  "seo_title": "Your 2026 travel year: do the recap with your friends | YOKA",
-  "desc": "Six questions to do your 2026 travel recap with your group, from new countries to the plan that went horribly wrong, and how to pick the first trip of 2027 together.",
-  "lead": "Everyone does their year recap with music. We suggest one for travel, which is more fun as a group. Bring it out at Christmas dinner with friends: six questions and, at the end, the first trip of 2027 decided.",
+  "title": "Your 2026 travel year: the recap nobody else will make for you",
+  "h1": "Your <mark>2026 travel year</mark> in numbers",
+  "seo_title": "Your 2026 travel year: the recap of your trips with friends | YOKA",
+  "desc": "How many countries did you visit? How many times did you run out of cash? How many souvenirs did you buy just because your friend bought the same one? Your travel year recap, to do with your group.",
+  "lead": "Your music app has already told you which song you played 300 times. Now it's time for the recap that matters: your trips. Grab some paper, open this year's photos and answer as a group. Spoiler: the numbers won't be as dignified as you think.",
   "sections": [
    [
-    "The six questions of the year",
-    "<ol><li><strong>How many new countries and cities?</strong> Only count the ones you actually set foot in. Airport layovers don't count (or they do, that's up to you).</li><li><strong>Best plan of the year?</strong> One each. Anything goes: a viewpoint, a bar or an afternoon doing nothing.</li><li><strong>Best meal?</strong> The place you'd go back to just for that dish.</li><li><strong>The plan that went horribly wrong?</strong> The missed train, rain at the beach or the «amazing» restaurant that wasn't. They're usually the best stories.</li><li><strong>Which trip stayed a «we should go»?</strong> The one that came up a thousand times and never got booked. Write it down: it's a candidate for 2027.</li><li><strong>Who travelled the most?</strong> No prizes, just for the record.</li></ol>"
+    "The basics",
+    "<ul><li><strong>How many countries did you travel to this year?</strong> Airport layovers don't count. Unless that coffee in Frankfurt was memorable.</li><li><strong>How many new cities?</strong></li><li><strong>How many nights did you sleep away from home?</strong> A friend's sofa included.</li><li><strong>How many kilometres?</strong> Roughly. Nobody's checking.</li></ul>"
    ],
    [
-    "Your year in My countries",
-    "<p>In YOKA, <strong>My countries</strong> shows you on a map the countries you've been to. Add any you're missing from 2026 and you'll have the first question answered in a minute.</p>"
+    "Languages and survival",
+    "<ul><li><strong>In how many languages did you learn to say «hello»?</strong> And how many had you forgotten the next day?</li><li><strong>How many times did you say «thank you» in the previous country's language?</strong></li><li><strong>How many times did you point at the menu and say «this» with no idea what you were ordering?</strong></li><li><strong>How many times did your phone's translator save your life?</strong></li></ul>"
    ],
    [
-    "The first trip of 2027",
-    "<p>With the recap done, on to the important part: picking the next one. So it doesn't become another «we should go»:</p><ul><li><strong>Start with the pending trip:</strong> the one from question 5 already has half the group convinced.</li><li><strong>Check the calendar:</strong> the first long weekend of 2027 in Spain is Easter, Thursday 25 to Sunday 28 March in most regions. In Madrid, Saint Joseph's Day falls on Friday 19, the week before.</li><li><strong>Create the trip that same night:</strong> with a destination and dates, even rough ones. A trip that's created is a trip that happens.</li></ul><p><a href=\"/itinerarios/japon-11-dias\">Japan in 11 days</a> · <a href=\"/itinerarios/sevilla-3-dias\">Seville in 3 days</a> · <a href=\"/itinerarios/roma-5-dias\">Rome in 5 days</a></p>"
+    "Money and mishaps",
+    "<ul><li><strong>How many times did you run out of cash exactly where they didn't take cards?</strong></li><li><strong>How many times did you say «this is the last thing I'm buying this trip»?</strong></li><li><strong>How many trains, buses or flights did you nearly miss?</strong> And how many did you actually miss?</li><li><strong>How many things did you leave behind in a hotel?</strong> Chargers count double.</li></ul>"
+   ],
+   [
+    "What happens in a group",
+    "<ul><li><strong>How many souvenirs did you buy just because your friend bought the same one?</strong></li><li><strong>How many times did you say «let's grab something quick» and end up two hours on a terrace?</strong></li><li><strong>How many group photos had someone with their eyes shut?</strong></li><li><strong>How many times did you get lost following the one who «knew the way»?</strong></li><li><strong>How many trips stayed a «we should go»?</strong> Write down the one that came up most: it's the candidate for 2027.</li></ul>"
+   ],
+   [
+    "Start with the countries",
+    "<p>YOKA answers the first question for you: <strong>My countries</strong> shows on a map every country you've been to. Add any 2026 ones that are missing and compare with the group to see who wins this year.</p>"
+   ],
+   [
+    "And now, the first trip of 2027",
+    "<p>With the recap done, on to the important part: making the «we should go» trip actually happen.</p><ul><li><strong>Check the calendar:</strong> the first long weekend of 2027 in Spain is Easter, Thursday 25 to Sunday 28 March in most regions. In Madrid, Saint Joseph's Day falls on Friday 19, the week before.</li><li><strong>Create the trip that same night:</strong> with a destination and dates, even rough ones. A trip that's created is a trip that happens.</li></ul><p><a href=\"/itinerarios/japon-11-dias\">Japan in 11 days</a> · <a href=\"/itinerarios/sevilla-3-dias\">Seville in 3 days</a> · <a href=\"/itinerarios/roma-5-dias\">Rome in 5 days</a></p>"
    ]
   ],
-  "yoka": "Look back on your year in <strong>My countries</strong>, create the first trip of 2027 and invite the group with the code. Ideas to get started in Explore.",
+  "yoka": "See this year's countries in <strong>My countries</strong>, create the first trip of 2027 and invite the group with the code. That way next year's recap will be even better.",
   "faq": [
    [
     "How do I see the countries I've visited in YOKA?",
