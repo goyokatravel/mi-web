@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¿Qué año ha sido tu 2026? · YOKA</title>
+<script>
+  // Enlace corto del minijuego (goyokatravel.com/2026): cuenta la visita y lleva al juego.
+  (function(){
+    var q = location.search || '?utm_source=instagram&utm_medium=historia&utm_campaign=juego2026';
+    try {
+      var s = new URLSearchParams(q), from = s.get('utm_source') || document.referrer || '';
+      fetch('https://goyokatravel.goatcounter.com/count?p=' + encodeURIComponent('/2026') + '&r=' + encodeURIComponent(from) + '&rnd=' + Math.random(), {keepalive: true, mode: 'no-cors'});
+    } catch (e) {}
+    location.replace('/blog/tu-ano-viajero-2026' + q + '#yq');
+  })();
+</script>
+</head>
+<body><p><a href="/blog/tu-ano-viajero-2026#yq">¿Qué año ha sido tu 2026? Juega aquí</a></p></body>
+</html>
