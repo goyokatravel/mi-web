@@ -1,10 +1,13 @@
 {
  "slug": "papa-noel",
  "date": "2026-12-22",
- "draft": true,
  "cta_url": "/descarga?utm_source=blog&utm_medium=articulo&utm_campaign=papanoel",
  "widget": "_tools/blog/widgets/papa-noel.html",
- "related": ["roma-5-dias", "londres-3-dias", "nueva-york-5-dias"],
+ "related": [
+  "roma-5-dias",
+  "londres-3-dias",
+  "nueva-york-5-dias"
+ ],
  "es": {
   "title": "Sigue a Papá Noel en directo: su ruta de Nochebuena por el mundo",
   "h1": "Sigue a <mark>Papá Noel</mark> en directo",
@@ -12,15 +15,33 @@
   "desc": "1 noche, 10 paradas y 9 renos en el grupo. Mira en el mapa por dónde va Papá Noel el 24 de diciembre y a qué hora llega a Madrid.",
   "lead": "Papá Noel organiza el viaje en grupo más difícil del año: una sola noche, medio mundo y nueve renos que opinan. El 24 de diciembre puedes seguirle aquí en directo. Y si no puedes esperar, dale al botón y mira la ruta entera en 20 segundos.",
   "sections": [
-   ["Cómo hace la ruta", "<p>Fácil: va persiguiendo la medianoche. Empieza por donde antes llega el 25 de diciembre (Nueva Zelanda y Australia), sube a Asia, cruza Europa, salta a América y termina en Hawái, que es de los últimos sitios del mundo en llegar a Navidad.</p><p>A <strong>Madrid llega a las 00:00</strong>, como manda la tradición. Así que a dormir pronto.</p>"],
-   ["Lo que se encuentra en cada parada", "<ul><li><strong>Sídney:</strong> Navidad en pleno verano. Aquí la cena es en la playa y el traje rojo sobra.</li><li><strong>Tokio:</strong> muchos japoneses cenan pollo frito en Nochebuena. Es tradición, de verdad.</li><li><strong>Roma:</strong> panettone y pandoro. Parada técnica obligatoria.</li><li><strong>Londres:</strong> calcetines colgados en la chimenea esperando regalos.</li><li><strong>Río de Janeiro:</strong> unos 30 grados. Con traje y barba.</li><li><strong>Nueva York:</strong> el árbol gigante del Rockefeller Center, visto desde arriba.</li><li><strong>Ciudad de México:</strong> ponche navideño calentito para el camino.</li></ul>"],
-   ["¿Y en España no tocaba el 6 de enero?", "<p>En muchas casas españolas los regalos los traen los Reyes Magos, otro grupo de tres que viaja desde Oriente. Si os apetece escaparos ese puente, tenemos ideas en <a href=\"/blog/escapadas-reyes-desde-madrid-con-amigos\">escapadas para Reyes con amigos</a>.</p>"]
+   [
+    "Cómo hace la ruta",
+    "<p>Fácil: va persiguiendo la medianoche. Empieza por donde antes llega el 25 de diciembre (Nueva Zelanda y Australia), sube a Asia, cruza Europa, salta a América y termina en Hawái, que es de los últimos sitios del mundo en llegar a Navidad.</p><p>A <strong>Madrid llega a las 00:00</strong>, como manda la tradición. Así que a dormir pronto.</p>"
+   ],
+   [
+    "Lo que se encuentra en cada parada",
+    "<ul><li><strong>Sídney:</strong> Navidad en pleno verano. Aquí la cena es en la playa y el traje rojo sobra.</li><li><strong>Tokio:</strong> muchos japoneses cenan pollo frito en Nochebuena. Es tradición, de verdad.</li><li><strong>Roma:</strong> panettone y pandoro. Parada técnica obligatoria.</li><li><strong>Londres:</strong> calcetines colgados en la chimenea esperando regalos.</li><li><strong>Río de Janeiro:</strong> unos 30 grados. Con traje y barba.</li><li><strong>Nueva York:</strong> el árbol gigante del Rockefeller Center, visto desde arriba.</li><li><strong>Ciudad de México:</strong> ponche navideño calentito para el camino.</li></ul>"
+   ],
+   [
+    "¿Y en España no tocaba el 6 de enero?",
+    "<p>En muchas casas españolas los regalos los traen los Reyes Magos, otro grupo de tres que viaja desde Oriente. Si os apetece escaparos ese puente, tenemos ideas en <a href=\"/blog/escapadas-reyes-desde-madrid-con-amigos\">escapadas para Reyes con amigos</a>.</p>"
+   ]
   ],
   "yoka": "Si en 2027 os toca organizar a vosotros, en YOKA tenéis el itinerario por días con mapa, los gastos compartidos y la maleta del grupo en un solo sitio. Sin trineo, pero con menos líos que Papá Noel.",
   "faq": [
-   ["¿Esto es el recorrido real de Papá Noel?", "Es una ruta de broma: le hacemos llegar a cada ciudad a medianoche, hora local. Pero nadie ha demostrado que no sea así."],
-   ["¿A qué hora llega Papá Noel a España?", "En el mapa llega a Madrid a las 00:00 del 25 de diciembre, hora peninsular."],
-   ["¿Puedo verlo antes del 24?", "Sí. Dale al botón de ver la ruta en 20 segundos y la recorre entera."]
+   [
+    "¿Esto es el recorrido real de Papá Noel?",
+    "Es una ruta de broma: le hacemos llegar a cada ciudad a medianoche, hora local. Pero nadie ha demostrado que no sea así."
+   ],
+   [
+    "¿A qué hora llega Papá Noel a España?",
+    "En el mapa llega a Madrid a las 00:00 del 25 de diciembre, hora peninsular."
+   ],
+   [
+    "¿Puedo verlo antes del 24?",
+    "Sí. Dale al botón de ver la ruta en 20 segundos y la recorre entera."
+   ]
   ]
  },
  "en": {
@@ -30,15 +51,33 @@
   "desc": "1 night, 10 stops and 9 reindeer in the group. See on the map where Santa is on 24 December and when he reaches each city.",
   "lead": "Santa plans the hardest group trip of the year: one night, half the world and nine reindeer with opinions. On 24 December you can follow him here live. Can't wait? Hit the button and watch the whole route in 20 seconds.",
   "sections": [
-   ["How the route works", "<p>Easy: he chases midnight. He starts where 25 December arrives first (New Zealand and Australia), goes up to Asia, crosses Europe, jumps to the Americas and finishes in Hawaii, one of the last places on Earth to reach Christmas.</p>"],
-   ["What he finds at each stop", "<ul><li><strong>Sydney:</strong> Christmas in summer, dinner on the beach.</li><li><strong>Tokyo:</strong> lots of people have fried chicken on Christmas Eve. Really.</li><li><strong>Rome:</strong> panettone and pandoro.</li><li><strong>London:</strong> stockings by the fireplace.</li><li><strong>Rio de Janeiro:</strong> around 30 degrees. In a full suit.</li><li><strong>New York:</strong> the Rockefeller Center tree, seen from above.</li><li><strong>Mexico City:</strong> hot ponche for the road.</li></ul>"],
-   ["Didn't Spain do this on 6 January?", "<p>In many Spanish homes the presents come from the Three Wise Men, another group of three travelling from the East.</p>"]
+   [
+    "How the route works",
+    "<p>Easy: he chases midnight. He starts where 25 December arrives first (New Zealand and Australia), goes up to Asia, crosses Europe, jumps to the Americas and finishes in Hawaii, one of the last places on Earth to reach Christmas.</p>"
+   ],
+   [
+    "What he finds at each stop",
+    "<ul><li><strong>Sydney:</strong> Christmas in summer, dinner on the beach.</li><li><strong>Tokyo:</strong> lots of people have fried chicken on Christmas Eve. Really.</li><li><strong>Rome:</strong> panettone and pandoro.</li><li><strong>London:</strong> stockings by the fireplace.</li><li><strong>Rio de Janeiro:</strong> around 30 degrees. In a full suit.</li><li><strong>New York:</strong> the Rockefeller Center tree, seen from above.</li><li><strong>Mexico City:</strong> hot ponche for the road.</li></ul>"
+   ],
+   [
+    "Didn't Spain do this on 6 January?",
+    "<p>In many Spanish homes the presents come from the Three Wise Men, another group of three travelling from the East.</p>"
+   ]
   ],
   "yoka": "If it's your turn to organise in 2027, YOKA keeps the day-by-day itinerary with a map, shared expenses and the group packing list in one place. No sleigh, fewer headaches.",
   "faq": [
-   ["Is this Santa's real route?", "It's just for fun: he reaches each city at local midnight. Nobody has proved otherwise, though."],
-   ["When does Santa reach Spain?", "On the map he reaches Madrid at 00:00 on 25 December, Spanish mainland time."],
-   ["Can I see it before the 24th?", "Yes. Hit the button to watch the whole route in 20 seconds."]
+   [
+    "Is this Santa's real route?",
+    "It's just for fun: he reaches each city at local midnight. Nobody has proved otherwise, though."
+   ],
+   [
+    "When does Santa reach Spain?",
+    "On the map he reaches Madrid at 00:00 on 25 December, Spanish mainland time."
+   ],
+   [
+    "Can I see it before the 24th?",
+    "Yes. Hit the button to watch the whole route in 20 seconds."
+   ]
   ]
  }
 }
