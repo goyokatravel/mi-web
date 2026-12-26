@@ -82,6 +82,10 @@
 
   footer{text-align:center;margin-top:28px;font-size:13px;color:var(--muted)}
   footer a{color:inherit}
+  .ideas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .ideas a{color:var(--ink);background:var(--chip);text-decoration:none;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px}
+  .ya{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;margin:40px 0 6px}
+  .ya-sub{color:var(--muted);margin:0 0 16px}
 </style>
 <!-- SEO:start -->
 <link rel="canonical" href="https://www.goyokatravel.com/android.html">
@@ -113,9 +117,33 @@
   </header>
 
   <section class="hero">
-    <h1>Pruébala en Android <mark>antes que nadie</mark></h1>
-    <p>YOKA está en beta cerrada en Google Play. Entrar es gratis y te lleva un minuto: sigue estos tres pasos desde tu móvil Android.</p>
+    <h1>YOKA llega pronto a <mark>Android</mark></h1>
+    <p>Déjanos tu correo y te avisamos el día que puedas descargarla. Solo te escribiremos para eso.</p>
   </section>
+
+  <form id="aviso" novalidate>
+    <div class="field">
+      <label class="q" for="email">Tu correo</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="tu@correo.com" required>
+    </div>
+    <div class="hp" aria-hidden="true"><label>No rellenar <input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+    <label class="consent">
+      <input type="checkbox" id="ok" required>
+      <span>Acepto que YOKA guarde mi correo para avisarme de Android. <a href="/privacidad">Privacidad</a></span>
+    </label>
+    <button type="submit">Avísame</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <div class="done" id="done" role="status" tabindex="-1">
+    <h2>¡Hecho!</h2>
+    <p>Te escribiremos cuando YOKA esté en Google Play. Mientras tanto, ve eligiendo destino.</p>
+    <a class="ios" href="/itinerarios/">Ver itinerarios</a>
+  </div>
+
+  <p class="ideas"><a href="/itinerarios/tailandia-12-dias">Tailandia en 12 días</a> <a href="/itinerarios/japon-11-dias">Japón en 11 días</a> <a href="/itinerarios/">Todos los itinerarios</a></p>
+
+  <h2 class="ya">¿Quieres probarla ya?</h2>
+  <p class="ya-sub">Está en beta cerrada en Google Play. Son tres pasos y Google puede tardar una hora en darte acceso.</p>
 
   <ol class="steps">
     <li class="step">
@@ -149,5 +177,30 @@
 
   <footer>© 2026 YOKA · <a href="https://goyokatravel.com/privacidad">Privacidad</a></footer>
 </div>
+<script>
+(function(){
+  var f=document.getElementById('aviso'), err=document.getElementById('err'), b=f.querySelector('button');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var email=document.getElementById('email').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='Revisa el correo, parece que falta algo.'; return; }
+    if(!document.getElementById('ok').checked){ err.textContent='Marca la casilla para que podamos avisarte.'; return; }
+    if(document.getElementById('web').value) return;
+    b.disabled=true;
+    // De dónde viene: ?utm_source=tiktok, que /descarga conserva al redirigir.
+    var origen=(new URLSearchParams(location.search).get('utm_source')||'web').slice(0,40);
+    fetch('https://eakkhownxkicmrbdxsrn.supabase.co/rest/v1/android_waitlist',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Prefer':'return=minimal','apikey':'sb_publishable_R6G1aXpGMaTcnICAzTpozA_2mr4YxiD'},
+      body:JSON.stringify({email:email,origen:origen,acepta_privacidad:true})
+    }).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      f.style.display='none';
+      var d=document.getElementById('done'); d.style.display='block'; d.focus();
+      if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'android-aviso',event:true});
+    }).catch(function(){ b.disabled=false; err.textContent='No se ha podido guardar. Prueba otra vez en un momento.'; });
+  });
+})();
+</script>
 </body>
 </html>
