@@ -22,7 +22,7 @@
       } catch (e) {}
     }
     if (iOS) { count('/descarga/iphone'); location.replace('https://apps.apple.com/es/app/yoka-viaja-con-amigos/id6808558555'); }
-    else if (android) { count('/descarga/android'); location.replace('/android.html'); }
+    else if (android) { count('/descarga/android'); location.replace('/android.html' + location.search); }
   })();
 </script>
 <meta name="description" content="Descarga YOKA, la app para organizar viajes con amigos. Gratis en iPhone y en beta en Android.">
