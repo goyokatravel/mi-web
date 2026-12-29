@@ -116,7 +116,7 @@ var PAL=[{band:"#0174D9",tx:"#fff",tint:"#CDE8FF",bg:"#FFDC01",hd:"#14213D",ac:"
 var TK={es:{pass:"TARJETA DE EMBARQUE",from:"DESDE",to:"HACIA",l1:"Mi ",y:"2026",l2:" viajero ha sido…",q:"¿Y el tuyo?",tag:"Tu año viajero"},en:{pass:"BOARDING PASS",from:"FROM",to:"TO",l1:"My ",y:"2026",l2:" in travel was…",q:"What about yours?",tag:"Your travel year"}};
 function photo(cv,im,sc){var c=cv.getContext("2d"),s=Math.max(1080/im.naturalWidth,1920/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;c.setTransform(1,0,0,1,0,0);c.drawImage(im,(1080-w)/2,(1920-h)/2,w,h);
  var g=c.createLinearGradient(0,1100,0,1920);g.addColorStop(0,"rgba(20,33,61,0)");g.addColorStop(1,"rgba(20,33,61,.35)");c.fillStyle=g;c.fillRect(0,1100,1080,820);
- c.save();c.shadowColor="rgba(20,33,61,.35)";c.shadowBlur=40;c.shadowOffsetY=12;var sh=1080,sw=sh*sc.width/sc.height;c.drawImage(sc,540-sw/2,770,sw,sh);c.restore()}
+ c.save();c.shadowColor="rgba(20,33,61,.35)";c.shadowBlur=40;c.shadowOffsetY=12;var sh=1300,sw=sh*sc.width/sc.height;c.drawImage(sc,540-sw/2,570,sw,sh);c.restore()}
 function draw(cv,r,l){var c=cv.getContext("2d"),t=T[l],k=TK[l],I="#14213D",Y="#FFDC01",B="#0174D9",CR="#FFFDF7",P=PAL[CAT[res]];
  function card(x,y,w,h,rad,fill,sh){c.save();c.shadowColor="rgba(20,33,61,0.14)";c.shadowBlur=sh*3;c.shadowOffsetY=sh;c.fillStyle=fill;rr(c,x,y,w,h,rad);c.fill();c.restore()}
  function go(){c.textBaseline="alphabetic";c.textAlign="left";CR=P.bg;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.fillStyle=CR;c.fillRect(0,0,1080,1920);
@@ -151,33 +151,52 @@ function draw(cv,r,l){var c=cv.getContext("2d"),t=T[l],k=TK[l],I="#14213D",Y="#F
   c.font="800 30px Nunito, sans-serif";var u="goyokatravel.com/blog/tu-2026",uw=c.measureText(u).width+48;c.fillStyle=Y;rr(c,976-uw,1630,uw,60,30);c.fill();c.fillStyle=I;c.fillText(u,976-uw+24,1671)}
  var logo=new Image();logo.onload=go;logo.onerror=go;logo.src="/logo-512.png";
  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load("800 40px 'Bricolage Grotesque'"),document.fonts.load("800 40px Nunito"),document.fonts.load("600 40px Nunito"),document.fonts.load("40px 'Bagel Fat One'")]).then(go,go)}else go()}
-// Pegatina: etiqueta de maleta con código de tres letras, su significado y borde blanco recortado.
-var TAGS=[["#FFDC01","#14213D","#0174D9"],["#0174D9","#fff","#FFDC01"],["#14213D","#fff","#FFDC01"],["#FF6B57","#14213D","#fff"]];
-function sticker(cv,r,l,cb){var P=TAGS[r.tag.pal],k=TK[l],im=new Image(),lg=new Image(),I="#14213D",K=r.tag.code[l]||r.tag.code,BG="'Bricolage Grotesque', sans-serif";
+// Pegatina: etiqueta de maleta. Una tarjeta con código de tres letras y su significado, dentro de una funda de cuero.
+// TAGS: fondo, rayos, texto y código de la tarjeta; claro, oscuro y costuras del cuero.
+var TAGS=[["#FFDC01","#FFE640","#14213D","#0174D9","#0174D9","#0059AB","#fff"],["#0174D9","#1B86E8","#fff","#FFDC01","#FFDC01","#E3B900","#14213D"],["#14213D","#1F2F54","#fff","#FFDC01","#FF6B57","#DB4A37","#fff"],["#FF6B57","#FF7E6C","#14213D","#fff","#14213D","#0B1428","#FFDC01"]];
+function sticker(cv,r,l,cb){var P=TAGS[r.tag.pal],k=TK[l],im=new Image(),lg=new Image(),I="#14213D",K=r.tag.code[l]||r.tag.code,BG="'Bricolage Grotesque', sans-serif",S=2.2,M=195;
  function cut(c,x,w){var o=[],u="";x.split(" ").forEach(function(q){var t=u?u+" "+q:q;if(c.measureText(t).width>w&&u){o.push(u);u=q}else u=t});o.push(u);return o}
  // Reparte el texto en líneas parejas, sin palabras sueltas al final.
- function lines(c,x,w){var b=cut(c,x,w),n=b.length;for(var z=w-20;z>w*.4;z-=20){var t=cut(c,x,z);if(t.length>n||t.some(function(q){return c.measureText(q).width>w}))break;b=t}return b}
- function go(){var o=document.createElement("canvas"),c=o.getContext("2d"),X=125,W=770,M=X+W/2,T=170;o.width=1020;
-  c.font="800 72px "+BG;var a=lines(c,r[l][0],W-90);c.font="700 46px Nunito, sans-serif";var d=lines(c,K+": "+r.tag[l][0],W-80);c.font="800 50px "+BG;var h=lines(c,r.tag[l][1],W-70);
-  var y1=T+640+a.length*76,yF=y1+232,H0=yF+62+d.length*52+h.length*55+138,H=H0+70;o.height=cv.height=H;cv.width=1020;
-  c.translate(510,H/2);c.rotate(-.06);c.translate(-510,-H/2);c.textAlign="center";
-  c.save();rr(c,X,T,W,H0-T,86);c.clip();c.fillStyle=P[0];c.fillRect(X,T,W,yF-T);c.fillStyle="#fff";c.fillRect(X,yF,W,H0-yF);c.restore();
-  c.fillStyle="#fff";c.beginPath();c.arc(M,T+68,38,0,7);c.fill();c.fillStyle=I;c.beginPath();c.arc(M,T+68,24,0,7);c.fill();
-  c.lineCap="round";[["#fff",25],[I,11]].forEach(function(z){c.strokeStyle=z[0];c.lineWidth=z[1];c.beginPath();c.moveTo(M,T+68);c.bezierCurveTo(M-100,T-30,M-40,T-118,M+130,T-122);c.stroke()});
-  c.font="136px 'Bagel Fat One', sans-serif";var w=c.measureText("YOKA").width,x0=M-(w+160)/2;c.textAlign="left";c.fillStyle=P[1];c.fillText("YOKA",x0+160,T+252);
-  if(lg.naturalWidth){c.save();rr(c,x0,T+140,132,132,32);c.clip();c.drawImage(lg,x0,T+140,132,132);c.restore()}c.textAlign="center";
-  c.fillStyle=P[1];c.font="800 46px Nunito, sans-serif";c.fillText(k.l1+k.y+k.l2,M,T+338);
-  c.fillStyle=P[2];c.font="800 330px "+BG;c.fillText(K,M,T+598,W-70);
-  c.fillStyle=P[1];c.font="800 72px "+BG;a.forEach(function(t,n){c.fillText(t,M,T+690+n*76)});
-  if(im.naturalWidth)c.drawImage(im,M-100,y1+6,200,200);
-  var y=yF+66;c.fillStyle="#3A4568";d.forEach(function(t,n){c.font="700 46px Nunito, sans-serif";if(n){c.fillText(t,M,y);y+=52;return}
+ function lines(c,x,w){var b=cut(c,x,w),n=b.length;for(var z=w-8;z>w*.4;z-=8){var t=cut(c,x,z);if(t.length>n||t.some(function(q){return c.measureText(q).width>w}))break;b=t}return b}
+ function go(){var o=document.createElement("canvas"),c=o.getContext("2d");o.width=1020;
+  c.font="800 29px "+BG;var a=lines(c,r[l][0],292);c.font="800 18px Nunito, sans-serif";var d=lines(c,K+": "+r.tag[l][0],294);c.font="800 20px "+BG;var h=lines(c,r.tag[l][1],296);
+  var yF=592+a.length*31,yE=yF+44+d.length*22+h.length*23,yB=yE+30,H=Math.ceil((yB+140)*S);o.height=cv.height=H;cv.width=1020;
+  function dash(p,w,n){c.save();c.strokeStyle=P[6];c.lineWidth=w;c.setLineDash(n);c.stroke(p);c.restore()}
+  function st(p,s,w){c.strokeStyle=s;c.lineWidth=w;c.stroke(p)}
+  c.translate(510,H/2);c.rotate(-.05);c.scale(S,S);c.translate(-M,-(yB-92)/2);c.textAlign="center";c.lineJoin="round";
+  // Correa: las costuras asoman por los dos bordes y YOKA sigue la curva.
+  var B=[[M,46],[100,8],[100,-72],[M,-72],[290,-72],[290,8],[M,46]],lp=new Path2D("M195 46C100 8 100 -72 195 -72C290 -72 290 8 195 46");
+  st(lp,P[5],36);st(lp,P[4],33);dash(lp,28,[6,4.5]);st(lp,P[4],24.5);
+  var pt=[],len=0;[0,3].forEach(function(s){for(var i=s?1:0;i<=200;i++){var t=i/200,u=1-t,q=[0,1].map(function(j){return u*u*u*B[s][j]+3*u*u*t*B[s+1][j]+3*u*t*t*B[s+2][j]+t*t*t*B[s+3][j]});if(pt.length){var v=pt[pt.length-1];len+=Math.hypot(q[0]-v[0],q[1]-v[1])}pt.push([q[0],q[1],len])}});
+  c.fillStyle=P[6];c.font="19px 'Bagel Fat One', sans-serif";var tx="YOKA · YOKA · YOKA",cs=1.2,tw=0;tx.split("").forEach(function(q){tw+=c.measureText(q).width+cs});var s0=(len-tw)/2;
+  tx.split("").forEach(function(q){var w=c.measureText(q).width,m=s0+w/2,i=1;while(i<pt.length-1&&pt[i][2]<m)i++;c.save();c.translate(pt[i][0],pt[i][1]);c.rotate(Math.atan2(pt[i][1]-pt[i-1][1],pt[i][0]-pt[i-1][0]));c.fillText(q,0,6.6);c.restore();s0+=w+cs});
+  // Funda de cuero con agujero, grano y costura.
+  var b=yB,out="M165 104H225Q243 104 246 122L249 146H326Q388 146 388 208V"+(b-62)+"Q388 "+b+" 326 "+b+"H64Q2 "+b+" 2 "+(b-62)+"V208Q2 146 64 146H141L144 122Q147 104 165 104Z",hole="M195 112a13 13 0 1 0 .1 0Z",sh=new Path2D(out+hole),ed=new Path2D(out),G=c.createLinearGradient(0,104,388,b);G.addColorStop(0,P[4]);G.addColorStop(1,P[5]);
+  c.fillStyle=G;c.fill(sh,"evenodd");c.save();c.clip(sh,"evenodd");var sd=7;function rnd(){sd=sd*16807%2147483647;return sd/2147483647}
+  ["rgba(0,0,0,.09)","rgba(255,255,255,.13)"].forEach(function(z){c.fillStyle=z;c.beginPath();for(var i=0;i<2600;i++){var x=rnd()*390,y=104+rnd()*(b-104),q=.4+rnd()*.8;c.moveTo(x+q,y);c.arc(x,y,q,0,7)}c.fill()});
+  st(ed,"rgba(255,255,255,.35)",4);c.restore();st(ed,P[5],1.5);
+  // La misma silueta, metida hacia dentro, para la costura.
+  dash(new Path2D("M168 113H222Q233 113 235 124L239 155H324Q379 155 379 210V"+(b-64)+"Q379 "+(b-9)+" 324 "+(b-9)+"H66Q11 "+(b-9)+" 11 "+(b-64)+"V210Q11 155 66 155H151L155 124Q157 113 168 113Z"),2.2,[8,5.5]);
+  st(new Path2D(hole),P[5],3);c.fillStyle=P[5];rr(c,25,185,340,yE-180,32);c.fill();
+  // Tarjeta
+  c.save();rr(c,30,190,330,yE-190,26);c.clip();c.fillStyle=P[0];c.fillRect(30,190,330,yF-190);c.fillStyle=P[1];for(var i=0;i<24;i+=2){c.beginPath();c.moveTo(M,430);c.arc(M,430,700,i*Math.PI/12,(i+1)*Math.PI/12);c.fill()}
+  c.fillStyle="#fff";c.fillRect(30,yF,330,yE-yF);for(i=0;i<16;i++){c.beginPath();c.arc(30+22*i,yF+1,12,0,7);c.fill()}
+  c.font="46px 'Bagel Fat One', sans-serif";var w=c.measureText("YOKA").width,x0=M-(w+53)/2;c.textAlign="left";c.fillStyle=P[2];c.fillText("YOKA",x0+53,247);
+  if(lg.naturalWidth){c.save();rr(c,x0,209,44,44,11);c.clip();c.drawImage(lg,x0,209,44,44);c.restore()}c.textAlign="center";
+  c.font="800 18.5px Nunito, sans-serif";c.fillText(k.l1+k.y+k.l2,M,277);c.fillStyle=P[3];c.font="800 152px "+BG;c.fillText(K,M,398,310);
+  if(im.naturalWidth){c.save();c.shadowColor="rgba(20,33,61,.32)";c.shadowBlur=18;c.shadowOffsetY=12;c.drawImage(im,M-93,370,186,186);c.restore()}
+  c.fillStyle=P[2];c.font="800 29px "+BG;a.forEach(function(t,n){c.fillText(t,M,594+n*31)});
+  var y=yF+27;d.forEach(function(t,n){c.font="700 18px Nunito, sans-serif";c.fillStyle="#3A4568";if(n){c.fillText(t,M,y);y+=22;return}
    // El código va en negrita delante de su definición.
-   var b=K+":",z=t.slice(b.length),wz=c.measureText(z).width;c.font="800 46px Nunito, sans-serif";var wb=c.measureText(b).width,xs=M-(wb+wz)/2;c.textAlign="left";c.fillStyle=I;c.fillText(b,xs,y);c.font="700 46px Nunito, sans-serif";c.fillStyle="#3A4568";c.fillText(z,xs+wb,y);c.textAlign="center";y+=52});
-  y+=8;c.fillStyle="#0174D9";c.font="800 50px "+BG;h.forEach(function(t){c.fillText(t,M,y);y+=55});
-  c.fillStyle=I;for(var q=0,bx=X+60;bx<X+W-66;q++){var bw=4+q*7%4*4;c.fillRect(bx,y-18,Math.min(bw,X+W-60-bx),44);bx+=bw+7}
-  c.font="800 34px Nunito, sans-serif";c.fillText("goyokatravel.com/blog/tu-2026",M,y+66);
-  var m=document.createElement("canvas");m.width=1020;m.height=H;var e=m.getContext("2d");for(var g=0;g<24;g++)e.drawImage(o,Math.cos(g*Math.PI/12)*20,Math.sin(g*Math.PI/12)*20);e.globalCompositeOperation="source-in";e.fillStyle="#fff";e.fillRect(0,0,1020,H);
-  var f=cv.getContext("2d");f.save();f.shadowColor="rgba(20,33,61,.35)";f.shadowBlur=22;f.shadowOffsetY=8;f.drawImage(m,0,0);f.restore();f.drawImage(o,0,0);cb()}
+   var b=K+":",z=t.slice(b.length),wz=c.measureText(z).width;c.font="800 18px Nunito, sans-serif";var wb=c.measureText(b).width,xs=M-(wb+wz)/2;c.textAlign="left";c.fillStyle=I;c.fillText(b,xs,y);c.font="700 18px Nunito, sans-serif";c.fillStyle="#3A4568";c.fillText(z,xs+wb,y);c.textAlign="center";y+=22});
+  y+=3;c.fillStyle="#0174D9";c.font="800 20px "+BG;h.forEach(function(t){c.fillText(t,M,y);y+=23});c.fillStyle=I;c.font="800 14px Nunito, sans-serif";c.fillText("goyokatravel.com/blog/tu-2026",M,y+1);
+  // Brillo del plástico y sombra del borde.
+  c.fillStyle="rgba(255,255,255,.13)";c.fill(new Path2D("M30 190H165L30 480Z"));c.fillStyle="rgba(255,255,255,.09)";c.fill(new Path2D("M185 190H215L30 588V523Z"));c.restore();
+  rr(c,30,190,330,yE-190,26);c.strokeStyle="rgba(20,33,61,.28)";c.lineWidth=3;c.stroke();
+  // Mosquetón
+  var g=c.createLinearGradient(176,34,214,136);[[0,"#fff"],[.35,"#C3CAD6"],[.6,"#F4F6FA"],[1,"#8A94A8"]].forEach(function(z){g.addColorStop(z[0],z[1])});
+  rr(c,174,33,42,26,7);c.fillStyle="#5E687D";c.fill();rr(c,175.5,34.5,39,23,6);c.fillStyle=g;c.fill();rr(c,178,60,34,76,17);c.strokeStyle="#5E687D";c.lineWidth=10;c.stroke();c.strokeStyle=g;c.lineWidth=7.4;c.stroke();c.strokeStyle="#5E687D";c.lineWidth=1.4;c.beginPath();c.moveTo(208.5,80);c.lineTo(215.5,80);c.moveTo(208.5,112);c.lineTo(215.5,112);c.stroke();
+  var f=cv.getContext("2d");f.save();f.shadowColor="rgba(20,33,61,.38)";f.shadowBlur=26;f.shadowOffsetY=14;f.drawImage(o,0,0);f.restore();cb()}
  var ready=Promise.all([im,lg].map(function(z){return new Promise(function(ok){z.onload=z.onerror=ok})}));lg.src="/logo-512.png";im.src="/img/test-2026/pegatina-"+res+".webp";
  var F=document.fonts&&document.fonts.load?Promise.all(["800 40px 'Bricolage Grotesque'","800 40px Nunito","700 40px Nunito","40px 'Bagel Fat One'"].map(function(z){return document.fonts.load(z)})).catch(function(){}):null;Promise.all([ready,F]).then(go)}
 function save(cv,name,share){cv.toBlob(function(b){var f;try{f=new File([b],name,{type:"image/png"})}catch(e){}
