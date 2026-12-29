@@ -1,6 +1,7 @@
 {
  "slug": "tu-2026",
  "date": "2026-12-20",
+ "updated": "2026-12-29",
  "cta_url": "/descarga?utm_source=blog&utm_medium=articulo&utm_campaign=anoviajero",
  "related": [
   "japon-11-dias",
@@ -8,15 +9,15 @@
   "roma-5-dias"
  ],
  "es": {
-  "title": "Tu año viajero 2026: el resumen que nadie más te va a hacer",
-  "h1": "Tu <mark>año viajero 2026</mark> en números",
-  "seo_title": "Tu año viajero 2026: el resumen de tus viajes con amigos | YOKA",
-  "desc": "¿A cuántos países fuiste? ¿Cuántas veces te quedaste sin efectivo? ¿Cuántos souvenirs compraste solo porque tu amigo se compró el mismo? El resumen de tu año viajero, para hacerlo con tu grupo.",
-  "lead": "Tu app de música ya te ha dicho qué canción pusiste 300 veces. Ahora te toca el resumen que importa: el de tus viajes. Coged papel, abrid las fotos del año y contestad en grupo. Spoiler: los números no salen tan dignos como creéis.",
+  "title": "Monta un viaje con tus amigos y te diremos qué año ha sido tu 2026",
+  "h1": "Monta un viaje con tus amigos y te diremos <mark>qué año ha sido tu 2026</mark>",
+  "seo_title": "Test: monta un viaje con tus amigos y te diremos qué año ha sido tu 2026 | YOKA",
+  "desc": "Elige destino, desayuno y qué metes en la maleta. En 7 preguntas te decimos qué año viajero ha sido tu 2026, con tarjeta para mandar al grupo.",
+  "lead": "Elige destino, desayuno y excusa para llegar tarde al aeropuerto. Con eso nos basta para saber cómo ha sido tu año. Contesta sin pensarlo mucho: tus amigos ya saben la respuesta.",
   "sections": [
    [
-    "Los básicos",
-    "<ul><li><strong>¿A cuántos países viajaste este año?</strong> Las escalas de aeropuerto no cuentan. O sí, si el café de Fráncfort fue memorable.</li><li><strong>¿Cuántas ciudades nuevas?</strong></li><li><strong>¿Cuántas noches dormiste fuera de casa?</strong> Incluidas las del sofá de un amigo.</li><li><strong>¿Cuántos kilómetros?</strong> A ojo. Nadie lo va a comprobar.</li></ul>"
+    "¿Y en números? Los básicos",
+    "<p>Si os habéis quedado con ganas, abrid las fotos del año y contestad en grupo.</p><ul><li><strong>¿A cuántos países viajaste este año?</strong> Las escalas de aeropuerto no cuentan. O sí, si el café de Fráncfort fue memorable.</li><li><strong>¿Cuántas ciudades nuevas?</strong></li><li><strong>¿Cuántas noches dormiste fuera de casa?</strong> Incluidas las del sofá de un amigo.</li><li><strong>¿Cuántos kilómetros?</strong> A ojo. Nadie lo va a comprobar.</li></ul>"
    ],
    [
     "Idiomas y supervivencia",
@@ -52,15 +53,15 @@
   ]
  },
  "en": {
-  "title": "Your 2026 travel year: the recap nobody else will make for you",
-  "h1": "Your <mark>2026 travel year</mark> in numbers",
-  "seo_title": "Your 2026 travel year: the recap of your trips with friends | YOKA",
-  "desc": "How many countries did you visit? How many times did you run out of cash? How many souvenirs did you buy just because your friend bought the same one? Your travel year recap, to do with your group.",
-  "lead": "Your music app has already told you which song you played 300 times. Now it's time for the recap that matters: your trips. Grab some paper, open this year's photos and answer as a group. Spoiler: the numbers won't be as dignified as you think.",
+  "title": "Plan a trip with your friends and we'll tell you what kind of year your 2026 was",
+  "h1": "Plan a trip with your friends and we'll tell you <mark>what kind of year your 2026 was</mark>",
+  "seo_title": "Quiz: plan a trip with friends and we'll tell you what your 2026 was | YOKA",
+  "desc": "Pick a destination, a breakfast and what goes in your bag. In 7 questions we'll tell you what kind of travel year your 2026 was, with a card to send to the group.",
+  "lead": "Pick a destination, a breakfast and an excuse for being late to the airport. That's all we need to know how your year went. Don't overthink it: your friends already know the answer.",
   "sections": [
    [
-    "The basics",
-    "<ul><li><strong>How many countries did you travel to this year?</strong> Airport layovers don't count. Unless that coffee in Frankfurt was memorable.</li><li><strong>How many new cities?</strong></li><li><strong>How many nights did you sleep away from home?</strong> A friend's sofa included.</li><li><strong>How many kilometres?</strong> Roughly. Nobody's checking.</li></ul>"
+    "And in numbers? The basics",
+    "<p>If you want more, open this year's photos and answer as a group.</p><ul><li><strong>How many countries did you travel to this year?</strong> Airport layovers don't count. Unless that coffee in Frankfurt was memorable.</li><li><strong>How many new cities?</strong></li><li><strong>How many nights did you sleep away from home?</strong> A friend's sofa included.</li><li><strong>How many kilometres?</strong> Roughly. Nobody's checking.</li></ul>"
    ],
    [
     "Languages and survival",
