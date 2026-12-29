@@ -118,11 +118,16 @@ function toggleNav(){
 .yq .yq-btn{display:block;width:100%;max-width:360px;margin:0 auto 12px;text-align:center;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);font:800 1.08rem/1.25 Nunito,system-ui,sans-serif;border-radius:100px;padding:14px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none}
 .yq .yq-btn.alt{background:#fff}
 .yq .yq-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.yq .yq-more{max-width:420px;margin:8px auto 0;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:12px 16px}
-.yq .yq-more summary{font-weight:800;cursor:pointer;min-height:24px}
-.yq .yq-more .yq-btn{margin-top:12px;font-size:.98rem}
-.yq .yq-more ol{margin:12px 0;padding-left:22px;font-size:.95rem}
-.yq .yq-more p{color:var(--soft);font-size:.92rem;margin:10px 0 0}
+.yq .yq-tabs{display:flex;gap:6px;max-width:360px;margin:0 auto 18px;padding:5px;background:var(--ink);border-radius:100px}
+.yq .yq-tabs button{flex:1;min-height:44px;border:0;border-radius:100px;background:none;color:#fff;font:800 1.02rem Nunito,system-ui,sans-serif;cursor:pointer}
+.yq .yq-tabs button[aria-selected="true"]{background:var(--yellow);color:var(--ink)}
+.yq .yq-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.yq .yq-st{display:block;width:min(100%,340px);height:auto;margin:0 auto 14px}
+.yq .yq-pane ol{max-width:360px;margin:16px auto 10px;padding-left:24px;text-align:left}
+.yq .yq-pane li{margin:4px 0}
+.yq .yq-res #yq-cpmsg{font-weight:800;color:var(--yellow)}
+.yq .yq-res .yq-ga{font-size:.92rem}
+.yq .yq-cta{background:var(--coral);margin-top:20px}
 .yq .yq-again{background:none;border:0;color:#fff;font:800 1rem Nunito,sans-serif;text-decoration:underline;margin-top:14px;padding:10px;cursor:pointer}
 .yq .yq-opt:not(.pic)[aria-pressed="true"]:after{top:-11px;right:-8px}
 @media(prefers-reduced-motion:reduce){.yq *{transition:none!important}}
@@ -131,8 +136,8 @@ function toggleNav(){
 <script>
 (function(){
 var T={
-es:{kicker:"Test · 9 preguntas · 1 minuto",title:"¿Qué año ha sido tu <mark>2026</mark>?",intro:"13 preguntas rápidas sobre tus viajes del año. Al final te decimos qué año ha sido, con tu tarjeta lista para subir a historias.",start:"Empezar",of:" de ",back:"← Anterior",yours:"Tu 2026 ha sido…",dl:"Compartir mi resultado",dl2:"Descargar imagen",dl3:"📷 Ponla sobre tu foto",dl4:"Quitar foto",cp:"✂️ Copiar pegatina",cpok:"¡Copiada! Ahora ve a Instagram y pégala (pasos abajo).",gh:"Cómo usar la pegatina",g:["Toca «Copiar pegatina».","Abre Instagram y crea una historia con tu foto o vídeo de viaje.","Mantén pulsado en la pantalla y toca «Pegar». A veces Instagram te ofrece «Añadir sticker» él solo.","Muévela, gírala y cámbiale el tamaño con los dedos. ¡Y etiqueta a tu grupo!"],ga:"En Android, Instagram a veces no deja pegar imágenes. Plan B: toca «Ponla sobre tu foto», elige una foto y comparte la imagen ya montada. O «Descargar imagen» para subir la tarjeta tal cual.",cpko:"Tu navegador no deja copiarla. Te la descargamos: en la historia, añádela con el sticker de foto.",st:"Elige una foto de tu viaje y la tarjeta se pone encima.",how:"En el móvil, toca Instagram y elige «Historia».",shareText:"¿Qué año ha sido tu 2026? goyokatravel.com/blog/tu-2026",again:"Repetir el test",note:"Guárdala, súbela a historias y etiqueta a quien tenga que verla.",cardTop:"MI 2026 HA SIDO",cardQ:"¿Y el tuyo?",stats:["Desayuno","En la maleta","Me traje"],more:"Más formas de compartirlo",file:"mi-2026-yoka.png",cta:"Crear el viaje de 2027"},
-en:{kicker:"Quiz · 9 questions · 1 minute",title:"What kind of year was your <mark>2026</mark>?",intro:"13 quick questions about this year's trips. At the end we'll tell you what kind of year it was, with a card ready for your stories.",start:"Start",of:" of ",back:"← Back",yours:"Your 2026 was…",dl:"Share my result",dl2:"Download image",dl3:"📷 Put it on your photo",dl4:"Remove photo",cp:"✂️ Copy sticker",cpok:"Copied! Now go to Instagram and paste it (steps below).",gh:"How to use the sticker",g:["Tap «Copy sticker».","Open Instagram and create a story with a photo or video from your trip.","Press and hold on the screen and tap «Paste». Sometimes Instagram offers «Add sticker» on its own.","Move it, rotate it and pinch to resize. Then tag your crew!"],ga:"On Android, Instagram sometimes won't paste images. Plan B: tap «Put it on your photo», pick a photo and share the ready-made image. Or «Download image» to post the card as it is.",cpko:"Your browser won't let us copy it, so we've downloaded it: add it to your story with the photo sticker.",st:"Pick a photo from your trip and the card goes on top.",how:"On your phone, tap Instagram and choose «Story».",shareText:"What kind of year was your 2026? goyokatravel.com/blog/tu-2026",again:"Take it again",note:"Save it, post it to your stories and tag whoever needs to see it.",cardTop:"MY 2026 WAS",cardQ:"What about yours?",stats:["Breakfast","In my bag","Took home"],more:"More ways to share it",file:"my-2026-yoka.png",cta:"Create the 2027 trip"}};
+es:{tabs:["Historia", "Pegatina"],kicker:"Test · 9 preguntas · 1 minuto",yours:"Tu 2026 ha sido…",dl:"Compartir en historias",dl2:"Descargar imagen",dl3:"Ponerla sobre mi foto",dl4:"Quitar foto",cp:"Copiar pegatina",cpok:"¡Copiada! Ahora pégala en tu historia.",g:["Toca «Copiar pegatina».", "Abre una historia en Instagram con tu foto o vídeo.", "Mantén pulsada la pantalla, toca «Pegar» y etiqueta a tu grupo."],ga:"¿Instagram no te deja pegarla? Toca «Ponerla sobre mi foto» y comparte la imagen ya montada.",cpko:"Tu navegador no deja copiarla con el botón. Mantén pulsada la pegatina (o haz clic derecho) y elige copiar o guardar.",again:"Repetir el test",cardTop:"MI 2026 HA SIDO",cardQ:"¿Y el tuyo?",stats:["Desayuno","En la maleta","Me traje"],file:"mi-2026-yoka.png",cta:"Crear el viaje de 2027"},
+en:{tabs:["Story", "Sticker"],kicker:"Quiz · 9 questions · 1 minute",yours:"Your 2026 was…",dl:"Share to stories",dl2:"Download image",dl3:"Put it on my photo",dl4:"Remove photo",cp:"Copy sticker",cpok:"Copied! Now paste it into your story.",g:["Tap «Copy sticker».", "Open an Instagram story with your photo or video.", "Press and hold the screen, tap «Paste» and tag your group."],ga:"Instagram won't let you paste it? Tap «Put it on my photo» and share the finished image.",cpko:"Your browser won't copy it with the button. Press and hold the sticker (or right-click it) and choose copy or save.",again:"Take it again",cardTop:"MY 2026 WAS",cardQ:"What about yours?",stats:["Breakfast","In my bag","Took home"],file:"my-2026-yoka.png",cta:"Create the 2027 trip"}};
 // Cada opción suma 2 puntos al primer resultado de p y 1 al segundo.
 var Q=[
 {"es": "Viernes por la noche. Alguien dice «¿y si nos vamos?». ¿Dónde acabáis?", "en": "Friday night. Someone says «what if we just go?». Where do you end up?", "o": [{"es": "En la playa, aunque sea diciembre", "en": "At the beach, even in December", "p": ["terraza", "foto"], "img": "playa"}, {"es": "En una casa rural sin cobertura", "en": "In a country house with no signal", "p": ["camino", "tren"], "img": "monte"}, {"es": "En una ciudad que nadie sabe pronunciar", "en": "In a city nobody can pronounce", "p": ["carta", "maletas"], "img": "ciudad"}, {"es": "En el mismo sofá, pero con ilusión", "en": "On the same sofa, but excited about it", "p": ["habria", "terraza"], "img": "sofa"}]},
@@ -172,17 +177,20 @@ function pick(n,k){var first=ans[n]==null;ans[n]=k;mark(n);if(!begun){begun=true
  var r=score();if(r!==res||first){if(r!==res)gc("juego-2026/resultado/"+r);res=r}
  result();if(first)setTimeout(function(){go2(document.getElementById("yq-res").firstChild)},250)}
 function result(){var l=L(),t=T[l],r=R[res],box=document.getElementById("yq-res");
- box.innerHTML='<div class="yq-res"><span class="yq-kicker">'+t.yours+'</span><h2>'+r.e+' '+esc(r[l][0])+'</h2><p>'+esc(r.x[l][0])+'</p><p class="yq-to">'+esc(r.x[l][1])+'</p><canvas id="yq-c" width="1080" height="1920" role="img" aria-label="'+esc(r[l][0])+'"></canvas><button type="button" class="yq-btn" id="yq-dl">'+t.dl+'</button><a class="yq-btn alt" href="/descarga?utm_source=blog&amp;utm_medium=juego&amp;utm_campaign=anoviajero" data-goatcounter-click="clic-descarga-juego-2026">'+t.cta+'</a><details class="yq-more"><summary>'+t.more+'</summary><button type="button" class="yq-btn alt" id="yq-dl3">'+t.dl3+'</button><input type="file" accept="image/*" id="yq-file" hidden><button type="button" class="yq-btn alt" id="yq-dl2">'+t.dl2+'</button><button type="button" class="yq-btn alt" id="yq-cp">'+t.cp+'</button><p id="yq-cpmsg" role="status" hidden></p><ol>'+t.g.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><p>'+esc(t.ga)+'</p></details><button type="button" class="yq-again" id="yq-again">'+t.again+'</button></div>';
+ box.innerHTML='<div class="yq-res"><span class="yq-kicker">'+t.yours+'</span><h2>'+r.e+' '+esc(r[l][0])+'</h2><p>'+esc(r.x[l][0])+'</p><p class="yq-to">'+esc(r.x[l][1])+'</p><div class="yq-tabs" role="tablist">'+t.tabs.map(function(x,n){return '<button type="button" role="tab" id="yq-t'+n+'" aria-controls="yq-p'+n+'" aria-selected="false">'+x+'</button>'}).join('')+'</div><div class="yq-pane" role="tabpanel" id="yq-p0" aria-labelledby="yq-t0"><canvas id="yq-c" width="1080" height="1920" role="img" aria-label="'+esc(r[l][0])+'"></canvas><button type="button" class="yq-btn" id="yq-dl">'+t.dl+'</button><button type="button" class="yq-btn alt" id="yq-dl2">'+t.dl2+'</button></div><div class="yq-pane" role="tabpanel" id="yq-p1" aria-labelledby="yq-t1" hidden><img class="yq-st" id="yq-st" alt="'+esc(r[l][0])+'"><button type="button" class="yq-btn" id="yq-cp">'+t.cp+'</button><p id="yq-cpmsg" role="status" hidden></p><button type="button" class="yq-btn alt" id="yq-dl3">'+t.dl3+'</button><input type="file" accept="image/*" id="yq-file" hidden><ol>'+t.g.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><p class="yq-ga">'+esc(t.ga)+'</p></div><a class="yq-btn yq-cta" href="/descarga?utm_source=blog&amp;utm_medium=juego&amp;utm_campaign=anoviajero" data-goatcounter-click="clic-descarga-juego-2026">'+t.cta+'</a><button type="button" class="yq-again" id="yq-again">'+t.again+'</button></div>';
  if(window.goatcounter&&window.goatcounter.bind_events)window.goatcounter.bind_events();
  draw(document.getElementById("yq-c"),r,l);
  document.getElementById("yq-again").onclick=function(){ans=[];res=null;begun=false;render();go2(document.getElementById("yq"))};
- document.getElementById("yq-dl").onclick=function(){save(document.getElementById("yq-c"),t.file,true,t.shareText)};
- var sc=document.createElement("canvas");sc.width=1080;sc.height=1440;draw(sc,r,l,true);window.YQ_ST=sc;var cv0=document.getElementById("yq-c"),fi=document.getElementById("yq-file"),b3=document.getElementById("yq-dl3"),has=0;
- var cm=document.getElementById("yq-cpmsg");document.getElementById("yq-cp").onclick=function(){gc("juego-2026/copiar");function ko(){cm.textContent=t.cpko;cm.hidden=false;save(sc,t.file.replace(".png","-pegatina.png"),false)}
-  try{if(!(navigator.clipboard&&window.ClipboardItem))return ko();navigator.clipboard.write([new ClipboardItem({"image/png":new Promise(function(res){sc.toBlob(res,"image/png")})})]).then(function(){cm.textContent=t.cpok;cm.hidden=false},ko)}catch(e){ko()}};
- b3.onclick=function(){if(has){has=0;b3.textContent=t.dl3;draw(cv0,r,l);return}fi.click()};
- fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;var im=new Image();im.onload=function(){photo(cv0,im,sc);has=1;b3.textContent=t.dl4;gc("juego-2026/foto");URL.revokeObjectURL(im.src);fi.value=""};im.src=URL.createObjectURL(f)};
- document.getElementById("yq-dl2").onclick=function(){save(document.getElementById("yq-c"),t.file,false)}}
+ var cv=document.getElementById("yq-c"),cm=document.getElementById("yq-cpmsg"),fi=document.getElementById("yq-file"),sc=document.createElement("canvas");sc.width=1080;sc.height=1080;
+ function tab(n){[0,1].forEach(function(k){document.getElementById("yq-t"+k).setAttribute("aria-selected",k===n?"true":"false");document.getElementById("yq-p"+k).hidden=k!==n})}
+ [0,1].forEach(function(k){document.getElementById("yq-t"+k).onclick=function(){tab(k);if(k)gc("juego-2026/pegatina")}});tab(0);
+ sticker(sc,r,l,function(){document.getElementById("yq-st").src=sc.toDataURL("image/png")});
+ document.getElementById("yq-dl").onclick=function(){save(cv,t.file,true)};
+ document.getElementById("yq-dl2").onclick=function(){save(cv,t.file,false)};
+ document.getElementById("yq-cp").onclick=function(){gc("juego-2026/copiar");function say(x){cm.textContent=x;cm.hidden=false}
+  try{if(!(navigator.clipboard&&window.ClipboardItem))return say(t.cpko);navigator.clipboard.write([new ClipboardItem({"image/png":new Promise(function(ok){sc.toBlob(ok,"image/png")})})]).then(function(){say(t.cpok)},function(){say(t.cpko)})}catch(e){say(t.cpko)}};
+ document.getElementById("yq-dl3").onclick=function(){fi.click()};
+ fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;var im=new Image();im.onload=function(){photo(cv,im,sc);gc("juego-2026/foto");URL.revokeObjectURL(im.src);fi.value="";tab(0);go2(document.querySelector(".yq-tabs"))};im.src=URL.createObjectURL(f)}}
 function score(){var s={},k;for(k in R)s[k]=0;Q.forEach(function(q,n){var p=q.o[ans[n]].p;s[p[0]]+=2;s[p[1]]+=1});
  var m=0;for(k in s)if(s[k]>m)m=s[k];
  // Empate: gana lo último que eligió, así las mismas respuestas dan siempre el mismo resultado.
@@ -196,16 +204,15 @@ var PAL=[{band:"#0174D9",tx:"#fff",tint:"#CDE8FF",bg:"#FFDC01",hd:"#14213D",ac:"
 var TK={es:{pass:"TARJETA DE EMBARQUE",from:"DESDE",to:"HACIA",l1:"Mi ",y:"2026",l2:" ha sido…",q:"¿Y el tuyo?",tag:"Tu año viajero"},en:{pass:"BOARDING PASS",from:"FROM",to:"TO",l1:"My ",y:"2026",l2:" was…",q:"What about yours?",tag:"Your travel year"}};
 function photo(cv,im,sc){var c=cv.getContext("2d"),s=Math.max(1080/im.naturalWidth,1920/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;c.setTransform(1,0,0,1,0,0);c.drawImage(im,(1080-w)/2,(1920-h)/2,w,h);
  var g=c.createLinearGradient(0,1100,0,1920);g.addColorStop(0,"rgba(20,33,61,0)");g.addColorStop(1,"rgba(20,33,61,.35)");c.fillStyle=g;c.fillRect(0,1100,1080,820);
- c.save();c.shadowColor="rgba(20,33,61,.35)";c.shadowBlur=40;c.shadowOffsetY=12;c.drawImage(sc,140,620,800,1067);c.restore()}
-function draw(cv,r,l,st){var c=cv.getContext("2d"),t=T[l],k=TK[l],I="#14213D",Y="#FFDC01",B="#0174D9",CR="#FFFDF7",P=PAL[CAT[res]];
+ c.save();c.shadowColor="rgba(20,33,61,.35)";c.shadowBlur=40;c.shadowOffsetY=12;c.drawImage(sc,90,1760-sc.height*.833,900,sc.height*.833);c.restore()}
+function draw(cv,r,l){var c=cv.getContext("2d"),t=T[l],k=TK[l],I="#14213D",Y="#FFDC01",B="#0174D9",CR="#FFFDF7",P=PAL[CAT[res]];
  function card(x,y,w,h,rad,fill,sh){c.save();c.shadowColor="rgba(20,33,61,0.14)";c.shadowBlur=sh*3;c.shadowOffsetY=sh;c.fillStyle=fill;rr(c,x,y,w,h,rad);c.fill();c.restore()}
- function go(){c.textBaseline="alphabetic";c.textAlign="left";CR=P.bg;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);if(st)c.translate(0,-300);else{c.fillStyle=CR;c.fillRect(0,0,1080,1920);
+ function go(){c.textBaseline="alphabetic";c.textAlign="left";CR=P.bg;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.fillStyle=CR;c.fillRect(0,0,1080,1920);
   c.globalAlpha=.9;c.fillStyle=P.d[1];c.beginPath();c.arc(1020,150,170,0,7);c.fill();c.fillStyle=P.d[2];c.beginPath();c.arc(30,1850,190,0,7);c.fill();c.globalAlpha=1;[[60,90,0,14],[470,70,1,10],[640,130,2,16],[860,320,0,12],[40,460,1,12],[1040,620,2,14],[30,1000,0,16],[1050,1080,1,10],[1040,1450,0,16],[220,1800,1,14],[560,1860,0,12],[860,1830,2,16],[1000,1780,0,10],[350,1790,2,10]].forEach(function(z,i){c.fillStyle=P.d[z[2]];if(i%3==1){c.save();c.translate(z[0],z[1]);c.rotate(.5);rr(c,-z[3],-z[3],z[3]*2,z[3]*2,5);c.fill();c.restore()}else if(i%3==2){c.fillRect(z[0]-z[3]*1.4,z[1]-4,z[3]*2.8,8);c.fillRect(z[0]-4,z[1]-z[3]*1.4,8,z[3]*2.8)}else{c.beginPath();c.arc(z[0],z[1],z[3],0,7);c.fill()}});
   c.fillStyle=P.hd;c.font="62px 'Bagel Fat One', sans-serif";c.fillText("YOKA",80,250);
   c.font="800 30px Nunito, sans-serif";var tg=k.tag.toUpperCase(),tw=c.measureText(tg).width+56;c.fillStyle=I;rr(c,1000-tw,198,tw,66,33);c.fill();c.fillStyle=Y;c.fillText(tg,1000-tw+28,243);
-  }
   c.font="800 100px 'Bricolage Grotesque', sans-serif";var w1=c.measureText(k.l1).width,w2=c.measureText(k.y).width;
-  var H1=st?I:P.hd,A1=st?B:P.ac;if(st){var w3=c.measureText(k.l2).width;card(50,318,w1+w2+w3+60,136,36,"#fff",10)}c.fillStyle=H1;c.fillText(k.l1,80,420);c.fillStyle=A1;c.fillText(k.y,80+w1,420);c.fillStyle=H1;c.fillText(k.l2,80+w1+w2,420);
+  var H1=P.hd,A1=P.ac;c.fillStyle=H1;c.fillText(k.l1,80,420);c.fillStyle=A1;c.fillText(k.y,80+w1,420);c.fillStyle=H1;c.fillText(k.l2,80+w1+w2,420);
   var X=80,Yt=490,W=920,H=1070;card(X,Yt,W,H,40,"#fff",18);
   c.save();rr(c,X,Yt,W,H,40);c.clip();c.fillStyle=P.band;c.fillRect(X,Yt,W,104);c.restore();
   c.fillStyle=P.tx;c.font="800 36px Nunito, sans-serif";c.fillText("✈  "+k.pass,X+48,Yt+68);
@@ -217,7 +224,7 @@ function draw(cv,r,l,st){var c=cv.getContext("2d"),t=T[l],k=TK[l],I="#14213D",Y=
   c.font="84px serif";c.textAlign="center";c.fillText(r.e,X+118,Yt+414);c.textAlign="left";
   c.fillStyle=I;c.font="800 76px 'Bricolage Grotesque', sans-serif";var h=wrap(c,r[l][0],X+48,Yt+540,W-96,82,3);
   c.fillStyle="#3A4568";c.font="600 38px Nunito, sans-serif";var dy=Yt+540+h+8;wrap(c,r[l][1],X+48,dy,W-96,48,Math.max(1,Math.floor((Yt+800-dy)/48)+1));
-  var yT=Yt+850;c.fillStyle=CR;if(st)c.globalCompositeOperation="destination-out";[X,X+W].forEach(function(cx){c.beginPath();c.arc(cx,yT,32,0,7);c.fill()});c.globalCompositeOperation="source-over";
+  var yT=Yt+850;c.fillStyle=CR;[X,X+W].forEach(function(cx){c.beginPath();c.arc(cx,yT,32,0,7);c.fill()});
   c.strokeStyle="#C9CED8";c.lineWidth=5;c.setLineDash([16,14]);c.beginPath();c.moveTo(X+48,yT);c.lineTo(X+W-48,yT);c.stroke();c.setLineDash([]);
   for(var s2=0;s2<3;s2++){var fx=X+40+s2*286,qi=Q.findIndex(function(q){return q.stat===s2}),o=Q[qi].o[ans[qi]].s[l];
    c.fillStyle=["#CDE8FF","#FFE3DE","#FFF3A6"][s2];rr(c,fx,yT+34,268,128,24);c.fill();
@@ -232,7 +239,21 @@ function draw(cv,r,l,st){var c=cv.getContext("2d"),t=T[l],k=TK[l],I="#14213D",Y=
   c.font="800 30px Nunito, sans-serif";var u="goyokatravel.com/blog/tu-2026",uw=c.measureText(u).width+48;c.fillStyle=Y;rr(c,976-uw,1630,uw,60,30);c.fill();c.fillStyle=I;c.fillText(u,976-uw+24,1671)}
  var logo=new Image();logo.onload=go;logo.onerror=go;logo.src="/logo-512.png";
  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load("800 40px 'Bricolage Grotesque'"),document.fonts.load("800 40px Nunito"),document.fonts.load("600 40px Nunito"),document.fonts.load("40px 'Bagel Fat One'")]).then(go,go)}else go()}
-function save(cv,name,share,txt){cv.toBlob(function(b){var f;try{f=new File([b],name,{type:"image/png"})}catch(e){}
+// Pegatina: dibujo + título inclinados, con borde blanco recortado y fondo transparente.
+function sticker(cv,r,l,cb){var P=PAL[CAT[res]],k=TK[l],im=new Image(),I="#14213D";
+ function go(){var o=document.createElement("canvas"),c=o.getContext("2d");o.width=1080;
+  c.textAlign="center";c.font="800 82px 'Bricolage Grotesque', sans-serif";var ln=[],cur="";r[l][0].split(" ").forEach(function(w){var t=cur?cur+" "+w:w;if(c.measureText(t).width>740&&cur){ln.push(cur);cur=w}else cur=t});ln.push(cur);
+  var bh=ln.length*86+150,y=400,H=y+bh+90;o.height=cv.height=H;c.textAlign="center";c.translate(540,H/2);c.rotate(-.05);c.translate(-540,-H/2);
+  c.fillStyle=P.band;rr(c,110,y,860,bh,56);c.fill();
+  if(im.naturalWidth)c.drawImage(im,350,y-340,380,380);
+  c.font="800 82px 'Bricolage Grotesque', sans-serif";c.fillStyle=P.tx;ln.forEach(function(x,n){c.fillText(x,540,y+138+n*86)});
+  c.font="800 38px Nunito, sans-serif";var a=(k.l1+k.y+k.l2).toUpperCase(),w=c.measureText(a).width+64;var dk=P.band===I;c.fillStyle=dk?"#FFDC01":I;rr(c,540-w/2,y-12,w,70,35);c.fill();c.fillStyle=dk?I:"#FFDC01";c.fillText(a,540,y+36);
+  c.font="800 32px Nunito, sans-serif";var u="goyokatravel.com/blog/tu-2026",uw=c.measureText(u).width+56;c.fillStyle="#fff";rr(c,540-uw/2,y+bh-34,uw,68,34);c.fill();c.strokeStyle=I;c.lineWidth=4;c.stroke();c.fillStyle=I;c.fillText(u,540,y+bh+11);
+  var m=document.createElement("canvas");m.width=1080;m.height=H;var d=m.getContext("2d");for(var g=0;g<48;g++)d.drawImage(o,Math.cos(g*Math.PI/24)*20,Math.sin(g*Math.PI/24)*20);d.globalCompositeOperation="source-in";d.fillStyle="#fff";d.fillRect(0,0,1080,H);
+  var f=cv.getContext("2d");f.save();f.shadowColor="rgba(20,33,61,.35)";f.shadowBlur=22;f.shadowOffsetY=8;f.drawImage(m,0,0);f.restore();f.drawImage(o,0,0);cb()}
+ var ready=new Promise(function(ok){im.onload=im.onerror=ok});im.src="/img/test-2026/pegatina-"+res+".webp";
+ var F=document.fonts&&document.fonts.load?Promise.all([document.fonts.load("800 40px 'Bricolage Grotesque'"),document.fonts.load("800 40px Nunito")]).catch(function(){}):null;Promise.all([ready,F]).then(go)}
+function save(cv,name,share){cv.toBlob(function(b){var f;try{f=new File([b],name,{type:"image/png"})}catch(e){}
  gc(share?"juego-2026/compartir":"juego-2026/descargar");
  if(share&&f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}
  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)},"image/png")}
